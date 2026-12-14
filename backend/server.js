@@ -29,13 +29,13 @@ const authLimiter = rateLimit({
 });
 const connectDB = require('./config/db');
 const app = express();
+app.use(helmet());
 app.use(cors({
     origin: 'http://localhost:5173',
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization']
 }));
 app.use(express.json());
-app.use(helmet());
 app.use('/api/', apiLimiter);
 app.get('/', (req, res) => {
     res.send('APPLICATION IS RUNNING');
@@ -46,7 +46,6 @@ app.use('/api/products', productRoutes);
 app.use('/api/cart', cartRoutes);
 app.use('/api/orders', orderRoutes);
 app.use(errorHandler);
-app.use('/api/', apiLimiter);
 const startServer = async () => {
     await connectDB();
 const PORT = process.env.PORT || 3000;
