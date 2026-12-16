@@ -1,0 +1,128 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --burgundy: #650D25;
+  --burgundy-light: #8A2541;
+  --rose-white: #F8EDEF;
+  --rose-light: #F2E2E6;
+  --dusty-rose: #E5C4CD;
+  --rose-border: #EBD6DC;
+  --text-dark: #351A25;
+  --text-muted: #826C74;
+  --white: #FFFFFF;
+  --gold: #D9B879;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--rose-white);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--dusty-rose);
+  color: var(--burgundy);
+}
+
+/* FOOTER */
+
+.footer {
+  background: #4C081C;
+  color: #F8EDEF;
+  padding: 55px 6% 20px;
+}
+
+.footer-container {
+  max-width: 1350px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 35px;
+}
+
+.footer-section h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 27px;
+  color: #fff;
+  margin-bottom: 13px;
+}
+
+.footer-section h3 {
+  color: #E5C4CD;
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+.footer-section p,
+.footer-section a {
+  display: block;
+  color: #E9D3D9;
+  font-size: 12px;
+  line-height: 2;
+  text-decoration: none;
+  margin-bottom: 7px;
+}
+
+.footer-section a:hover {
+  color: #D9B879;
+  transform: translateX(3px);
+}
+
+.footer-bottom {
+  max-width: 1350px;
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.17);
+  text-align: center;
+  color: #D8BFC7;
+  font-size: 11px;
+}
+
+@media (max-width: 800px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,179 @@
+
+.order-history-page {
+  min-height: 80vh;
+  padding: 40px 6%;
+  background: #F8EDEF;
+  color: #351A25;
+}
+
+.order-history-header {
+  margin-bottom: 30px;
+}
+
+.order-history-header h1 {
+  color: #650D25;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.order-history-header p {
+  color: #826C74;
+}
+
+.order-history-empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: #FDF7F8;
+  border-radius: 12px;
+  border: 1px solid #EBD6DC;
+}
+
+.order-history-empty h2 {
+  color: #650D25;
+  margin-bottom: 10px;
+}
+
+.order-history-empty p {
+  color: #826C74;
+}
+
+.order-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.order-history-card {
+  background: #FDF7F8;
+  border: 1px solid #EBD6DC;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(76, 8, 28, 0.05);
+}
+
+.order-history-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #EBD6DC;
+}
+
+.order-history-card-header h3 {
+  color: #650D25;
+  margin-bottom: 6px;
+}
+
+.order-history-card-header p {
+  color: #826C74;
+  font-size: 13px;
+}
+
+.order-status {
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #F2E2E6;
+  color: #650D25;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.order-status.delivered {
+  background: #E2F3E8;
+  color: #247344;
+}
+
+.order-status.cancelled {
+  background: #FBE4E4;
+  color: #B42318;
+}
+
+.order-history-products {
+  padding: 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.order-history-product {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.order-history-product img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  background: white;
+  border: 1px solid #EBD6DC;
+  border-radius: 8px;
+  padding: 5px;
+}
+
+.order-history-product h4 {
+  color: #351A25;
+  margin-bottom: 6px;
+}
+
+.order-history-product p {
+  color: #826C74;
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.order-history-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #EBD6DC;
+  padding-top: 16px;
+  color: #826C74;
+  flex-wrap: wrap;
+}
+
+.order-history-card-footer strong {
+  color: #650D25;
+  font-size: 17px;
+}
+
+.order-history-error {
+  padding: 15px;
+  color: #B42318;
+  background: #FBE4E4;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .order-history-page {
+    padding: 25px 4%;
+  }
+
+  .order-history-header h1 {
+    font-size: 24px;
+  }
+
+  .order-history-card {
+    padding: 15px;
+  }
+
+  .order-history-card-header {
+    align-items: flex-start;
+  }
+
+  .order-history-product {
+    gap: 12px;
+  }
+
+  .order-history-product img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .order-history-card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

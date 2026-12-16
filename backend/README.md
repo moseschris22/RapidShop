@@ -1,181 +1,330 @@
-# E-Commerce Application
-## Project Overview
-The E-Commerce Application is a web-based shopping platform that allows customers to browse products, manage their shopping carts, and place orders online.
-The application also provides an admin panel to manage products, categories, and customer orders.
-## Technologies Used
+
+# 🛒 RapidShop – Full-Stack E-Commerce Application
+
+RapidShop is a full-stack e-commerce web application that provides customers with a simple and convenient online shopping experience. Customers can browse products, explore categories, manage their shopping carts, and place orders.
+
+The application also includes an admin dashboard that allows administrators to manage products, categories, and customer orders.
+
+The project is developed using React.js, Node.js, Express.js, and MongoDB.
+
+---
+
+## 📌 Project Overview
+
+RapidShop provides two main types of users:
+
+- **Customer:** Can browse products, manage their cart, place orders, view order history, and update profile information.
+- **Admin:** Can manage products, categories, and customer orders through a protected admin dashboard.
+
+---
+
+## 🚀 Technologies Used
+
+### Frontend
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Vite
+
 ### Backend
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
 - JWT Authentication
-- bcrypt for password hashing
-### Frontend
-- React.js
-### Tools
+- bcryptjs
+
+### Tools and Services
 - Visual Studio Code
 - Postman
 - Git and GitHub
 - MongoDB Atlas
 - Cloudinary
-## Project Features
-### Customer Features
+- Multer
+
+---
+
+## ✨ Features
+
+### 👤 Customer Features
+
 - Customer registration and login.
 - Secure authentication using JWT.
 - Browse available products.
 - View product details.
 - Search and filter products.
-- View product categories.
+- Browse product categories.
 - Add products to shopping cart.
-- Update product quantities in cart.
+- Update product quantities.
 - Remove products from cart.
-- Checkout and place orders.
+- Select products for checkout.
+- Enter delivery information.
 - Cash on Delivery payment option.
+- Place orders and receive order confirmation.
 - View order history.
-### Admin Features
-- Secure admin authentication.
+- View and update personal profile.
+
+### 🔐 Admin Features
+
+- Secure admin login.
 - Role-based access control.
-- Manage product details.
-- Add, update, and delete products.
+- Admin dashboard.
+- Manage products (Add, View, Update, Delete).
+- Upload product images using Cloudinary.
 - Manage product categories.
 - View customer orders.
 - Update order status.
 - Access protected admin routes.
-### Security Features
-- Password hashing.
-- JWT authentication.
-- Input validation.
-- Protected routes.
+
+### 🛡️ Security Features
+
+- Password hashing using bcryptjs.
+- JWT-based authentication.
+- Protected API routes.
 - Role-based authorization.
+- Input validation.
 - Error handling.
-## Installation and Setup
+
+---
+
+## 📂 Project Structure
+
+```text
+RapidShop/
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── .env
+│   ├── package.json
+│   └── README.md
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── styles/
+│   │   └── ...
+│   ├── package.json
+│   └── ...
+│
+└── README.md
+```
+
+*Note: This is an illustrative structure. Actual files and folders may differ.*
+
+---
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+Make sure the following are installed:
+
+- Node.js
+- npm
+- MongoDB Atlas account or MongoDB installation
+- Git
+- Visual Studio Code
+
 ### 1. Clone the Repository
+
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 ```
+
 ### 2. Navigate to the Project Folder
+
 ```bash
-cd E-Commerce-Backend
+cd RapidShop
 ```
-### 3. Install Dependencies
+
+### 3. Backend Setup
+
+Open a terminal and navigate to the backend folder:
+
+```bash
+cd backend
+```
+
+Install the required dependencies:
+
 ```bash
 npm install
 ```
+
 ### 4. Configure Environment Variables
-Create a `.env` file in the project root directory.
+
+Create a `.env` file inside the backend folder.
+
 Add the required environment variables:
+
 ```env
 PORT=3000
-MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
-JWT_SECRET=YOUR_JWT_SECRET
+MONGO_URL=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 ```
-Add your actual Cloudinary environment variable names and values as required by your project.
-**Important:** Never upload your actual `.env` file to GitHub.
-### 5. Start the Server
+
+Use the exact variable names required by your backend configuration.
+
+**Important:** Never upload your actual `.env` file or secret credentials to GitHub.
+
+### 5. Start the Backend Server
+
 ```bash
 npm start
 ```
-If your project uses a different start script, use the command configured in your `package.json`.
-### 6. Verify the Server
-Open your browser or Postman and visit:
+
+The backend server runs at:
+
 ```text
 http://localhost:3000
 ```
-The server should return:
-```text
-APPLICATION IS RUNNING
+
+If your backend uses a different start script, use the command defined in its `package.json`.
+
+### 6. Frontend Setup
+
+Open a new terminal and navigate to the frontend folder:
+
+```bash
+cd RapidShop/frontend
 ```
-## API Endpoints
 
-**Base URL:** `http://localhost:3000`
+Install frontend dependencies:
 
-### 1. Authentication APIs
+```bash
+npm install
+```
 
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| POST | `/api/auth/register` | Register a new user | Public |
-| POST | `/api/auth/login` | Login user | Public |
-| GET | `/api/auth/profile` | Get user profile | Protected |
-| GET | `/api/auth/customer-test` | Test customer authorization | Customer |
-| GET | `/api/auth/admin-test` | Test admin authorization | Admin |
+Start the frontend development server:
 
-### 2. Category APIs
+```bash
+npm run dev
+```
 
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| GET | `/api/categories` | Get all categories | Public |
-| GET | `/api/categories/:id` | Get category by ID | Public |
-| POST | `/api/categories` | Create category | Admin |
-| PUT | `/api/categories/:id` | Update category | Admin |
-| DELETE | `/api/categories/:id` | Delete category | Admin |
+The frontend development server normally runs at:
 
-### 3. Product APIs
+```text
+http://localhost:5173
+```
 
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| GET | `/api/products` | Get all products | Public |
-| GET | `/api/products/:id` | Get product by ID | Public |
-| POST | `/api/products` | Create product | Admin |
-| PUT | `/api/products/:id` | Update product | Admin |
-| DELETE | `/api/products/:id` | Delete product | Admin |
+Keep both frontend and backend servers running while using the application.
 
-### 4. Cart APIs
+---
 
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| POST | `/api/cart/add` | Add product to cart | Protected |
-| GET | `/api/cart` | Get customer cart | Protected |
-| PUT | `/api/cart/update` | Update cart quantity | Protected |
-| DELETE | `/api/cart/remove` | Remove product from cart | Protected |
+## 🔗 Backend API Overview
 
-### 5. Order APIs
+Backend Base URL:
 
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| POST | `/api/orders/checkout` | Place an order | Protected |
-| GET | `/api/orders/my-orders` | Get customer's orders | Protected |
-| GET | `/api/orders/admin/all` | Get all orders | Admin |
-| PUT | `/api/orders/admin/:id/status` | Update order status | Admin |
+```text
+http://localhost:3000
+```
 
-### Authentication
-
-Protected endpoints require a valid JWT token in the request header:
-
-`Authorization: Bearer YOUR_JWT_TOKEN`
-Admin endpoints require an authenticated administrator account.
-### 5. Order Collection
-
-Stores customer order details, purchased products, shipping information, and payment details.
-
-| Field | Data Type | Description |
+| Module | Endpoint | Description |
 |---|---|---|
-| user | ObjectId | Reference to the User collection |
-| items | Array | Products included in the order |
-| items.product | ObjectId | Reference to the Product collection |
-| items.quantity | Number | Ordered product quantity (minimum 1) |
-| items.price | Number | Product price at the time of ordering |
-| totalAmount | Number | Total order amount |
-| shippingAddress | Object | Customer's delivery address |
-| shippingAddress.fullName | String | Recipient's full name |
-| shippingAddress.phone | String | Contact phone number |
-| shippingAddress.addressLine | String | Delivery street address |
-| shippingAddress.city | String | Delivery city |
-| shippingAddress.state | String | Delivery state |
-| shippingAddress.postalCode | String | Postal code |
-| shippingAddress.country | String | Delivery country |
-| paymentMethod | String | `CASH_ON_DELIVERY` or `ONLINE` |
-| paymentStatus | String | `PENDING`, `PAID`, `FAILED`, or `REFUNDED` |
-| orderStatus | String | `PLACED`, `PROCESSING`, `SHIPPED`, `DELIVERED`, or `CANCELLED` |
+| Authentication | `/api/auth/register` | Register a customer |
+| Authentication | `/api/auth/login` | Login |
+| Authentication | `/api/auth/profile` | Retrieve customer profile |
+| Authentication | `/api/auth/profile` | Update customer profile |
+| Categories | `/api/categories` | Manage categories |
+| Products | `/api/products` | Manage products |
+| Cart | `/api/cart` | Manage shopping cart |
+| Orders | `/api/orders/checkout` | Place an order |
+| Orders | `/api/orders/my-orders` | View customer orders |
+| Admin Orders | `/api/orders/admin/all` | View all orders |
+| Admin Orders | `/api/orders/admin/:id/status` | Update order status |
 
-**Additional Features:**
-- Every order belongs to a registered user.
-- An order must contain at least one product.
-- Product quantities must be at least 1.
-- Prices and total amount cannot be negative.
-- Payment status defaults to `PENDING`.
-- Order status defaults to `PLACED`.
-- Timestamps automatically maintain `createdAt` and `updatedAt`.
-## Known Limitations
-1. **Online Payment Integration:** Online payment gateway integration is not yet implemented. Currently, Cash on Delivery is supported for checkout.
-2. **Frontend:** The React.js frontend is a separate development task and is not yet included in the completed backend documentation.
-3. **Deployment:** The application currently requires local environment configuration to run. Production deployment is not yet documented.
+Protected endpoints require a valid JWT token.
+
+```text
+Authorization: Bearer YOUR_JWT_TOKEN
+```
+
+For complete API details, refer to the backend documentation.
+
+---
+
+## 🗄️ Database
+
+RapidShop uses MongoDB with Mongoose for database management.
+
+The application contains the following main collections:
+
+| Collection | Purpose |
+|---|---|
+| User | Stores customer and administrator information |
+| Product | Stores product details |
+| Category | Stores product categories |
+| Cart | Stores customer shopping cart information |
+| Order | Stores customer order details |
+
+---
+
+## 🖼️ Image Management
+
+Cloudinary is used for product image storage and management.
+
+Multer handles incoming image uploads, and the uploaded images are stored in Cloudinary. The resulting image URLs are associated with product records.
+
+---
+
+## 🧪 Testing
+
+Postman is used to test the backend REST APIs.
+
+The application includes testing of:
+
+- Customer registration and login.
+- JWT authentication.
+- Customer and admin authorization.
+- Product and category management.
+- Shopping cart operations.
+- Checkout and order creation.
+- Customer order history.
+- Admin order management.
+- Profile retrieval and updates.
+
+---
+
+## ⚠️ Known Limitations
+
+- **Online Payment:** Online payment gateway integration has not yet been implemented. Cash on Delivery is currently supported.
+- **Forgot Password:** Gmail-based password recovery is planned for future implementation.
+- **Deployment:** Production deployment is not yet documented.
+
+---
+
+## 🔮 Future Enhancements
+
+- Online payment gateway integration.
+- Gmail-based password recovery.
+- Product reviews and ratings.
+- Production deployment.
+- Additional customer account features.
+
+---
+
+## 🎯 Project Objective
+
+The main objective of RapidShop is to develop a complete full-stack e-commerce application while implementing frontend development, backend development, database management, REST API integration, authentication, authorization, and application security.
+
+---
+
+## 👨‍💻 Conclusion
+
+RapidShop demonstrates the development of a full-stack e-commerce platform using modern web technologies.
+
+The application provides essential online shopping functionality for customers and product and order management capabilities for administrators.
+
+It also demonstrates practical implementation of React.js, Node.js, Express.js, MongoDB, JWT authentication, and frontend-backend integration.
