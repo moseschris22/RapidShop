@@ -1,6 +1,4 @@
-
 const mongoose = require('mongoose');
-
 const productSchema = new mongoose.Schema({
     name: {
         type: String,
@@ -29,22 +27,16 @@ const productSchema = new mongoose.Schema({
         default: 0,
         min: 0
     },
-
-    // PRODUCT RATING
     rating: {
         type: Number,
         default: 0,
         min: 0,
         max: 5
     },
-
-    // NUMBER OF REVIEWS
     numReviews: {
         type: Number,
         default: 0,
         min: 0
     }
-
 }, { timestamps: true });
-
 module.exports = mongoose.model('Product', productSchema);

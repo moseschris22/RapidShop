@@ -1,8 +1,6 @@
-
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import '../styles/CategoryProducts.css';
-
 const sampleProducts = [
   {
     id: 1,
@@ -77,7 +75,6 @@ const sampleProducts = [
     image: 'photo-1524805444758-089113d48a6d',
   },
 ];
-
 const categoryDetails = {
   electronics: {
     title: 'Electronics',
@@ -97,24 +94,17 @@ const categoryDetails = {
     description: 'Explore everyday beauty and personal care essentials.',
   },
 };
-
 function CategoryProducts() {
   const { categoryName } = useParams();
-
   const categoryKey = categoryName?.toLowerCase();
-
   const category = categoryDetails[categoryKey];
-
   const filteredProducts = useMemo(() => {
     if (!category) return [];
-
     const categoryValue = category.category || category.title;
-
     return sampleProducts.filter(
       (product) => product.category === categoryValue
     );
   }, [category]);
-
   if (!category) {
     return (
       <div className="category-not-found">
@@ -124,7 +114,6 @@ function CategoryProducts() {
       </div>
     );
   }
-
   return (
     <main className="category-page">
 
@@ -135,7 +124,6 @@ function CategoryProducts() {
         <span>/</span>
         <span>{category.title}</span>
       </div>
-
       <section className="category-hero">
         <div>
           <span>EXPLORE RAPIDSHOP</span>
@@ -227,5 +215,4 @@ function CategoryProducts() {
     </main>
   );
 }
-
 export default CategoryProducts;

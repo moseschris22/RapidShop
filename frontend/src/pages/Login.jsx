@@ -1,57 +1,41 @@
-
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import '../styles/Login.css';
-
 const API_URL = 'http://localhost:3000/api/auth/login';
-
 function Login() {
   const navigate = useNavigate();
-
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-
   const [formData, setFormData] = useState({
     email: '',
     password: '',
   });
-
   const handleChange = (e) => {
     const { name, value } = e.target;
-
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-
     setErrorMessage('');
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (loading) return;
-
     setErrorMessage('');
-
     const email = formData.email.trim().toLowerCase();
     const password = formData.password;
-
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setErrorMessage('Please enter a valid email address.');
       return;
     }
-
     if (!password) {
       setErrorMessage('Please enter your password.');
       return;
     }
-
-    try {
+   try {
       setLoading(true);
-
       const response = await fetch(API_URL, {
         method: 'POST',
         headers: {
@@ -62,34 +46,23 @@ function Login() {
           password,
         }),
       });
-
       const data = await response.json();
-
       if (!response.ok) {
         throw new Error(data.message || 'Login failed.');
       }
-
       if (!data.token || !data.user) {
         throw new Error('Invalid login response from server.');
       }
-
-      // Clear previous login data
       localStorage.removeItem('rapidshop_token');
       localStorage.removeItem('rapidshop_user');
-
       sessionStorage.removeItem('rapidshop_token');
       sessionStorage.removeItem('rapidshop_user');
-
-      // Save login data based on Remember Me
       const storage = rememberMe ? localStorage : sessionStorage;
-
       storage.setItem('rapidshop_token', data.token);
       storage.setItem(
         'rapidshop_user',
         JSON.stringify(data.user)
       );
-
-      // Redirect according to user role
       if (data.user.role === 'admin') {
         navigate('/admin', { replace: true });
       } else {
@@ -108,12 +81,10 @@ function Login() {
       setLoading(false);
     }
   };
-
   return (
     <div className="login-page">
       <div className="login-container">
 
-        {/* LEFT VISUAL SECTION */}
         <div className="login-visual">
           <div className="login-visual-content">
 
@@ -141,7 +112,6 @@ function Login() {
           </div>
         </div>
 
-        {/* RIGHT LOGIN SECTION */}
         <div className="login-form-section">
           <div className="login-form-wrapper">
 
@@ -172,7 +142,6 @@ function Login() {
                 />
               </div>
 
-              {/* PASSWORD */}
               <div className="login-field">
                 <label>Password</label>
 
@@ -196,7 +165,6 @@ function Login() {
                 </div>
               </div>
 
-              {/* REMEMBER ME */}
               <div className="login-options">
                 <label className="login-remember">
                   <input
@@ -218,7 +186,6 @@ function Login() {
                 </Link>
               </div>
 
-              {/* ERROR MESSAGE */}
               {errorMessage && (
                 <div
                   className="login-error-message"
@@ -228,7 +195,6 @@ function Login() {
                 </div>
               )}
 
-              {/* LOGIN BUTTON */}
               <button
                 type="submit"
                 className="login-submit"
@@ -241,7 +207,6 @@ function Login() {
 
             </form>
 
-            {/* REGISTER LINK */}
             <div className="login-register-link">
               Don't have an account?
 
@@ -261,5 +226,4 @@ function Login() {
     </div>
   );
 }
-
 export default Login;

@@ -412,8 +412,6 @@
   }
 }
 
-/* ===== ADDRESS FORM FUNCTIONALITY ===== */
-
 .checkout-address-form {
   width: 100%;
 }
@@ -451,8 +449,6 @@
   font-size: 13px;
   font-weight: 700;
 }
-
-/* ===== PAYMENT METHOD DESIGN ===== */
 
 .checkout-payment-methods {
   display: flex;

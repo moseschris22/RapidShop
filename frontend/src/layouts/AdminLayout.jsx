@@ -1,20 +1,15 @@
-
 import { NavLink, Outlet } from 'react-router-dom';
 import '../styles/AdminLayout.css';
-
 function AdminLayout() {
   return (
     <div className="admin-layout">
       <aside className="admin-sidebar">
-
         <div className="admin-sidebar-brand">
           <h2>RapidShop</h2>
           <span>ADMIN PANEL</span>
         </div>
-
         <nav className="admin-sidebar-nav">
-
-          {/* DASHBOARD */}
+          
           <NavLink
             to="/admin"
             end
@@ -25,8 +20,7 @@ function AdminLayout() {
             <span>▦</span>
             Dashboard
           </NavLink>
-
-          {/* PRODUCTS */}
+          
           <NavLink
             to="/admin/products"
             className={({ isActive }) =>
@@ -36,8 +30,7 @@ function AdminLayout() {
             <span>📦</span>
             Products
           </NavLink>
-
-          {/* CATEGORIES */}
+          
           <NavLink
             to="/admin/categories"
             className={({ isActive }) =>
@@ -47,8 +40,7 @@ function AdminLayout() {
             <span>▤</span>
             Categories
           </NavLink>
-
-          {/* ORDERS */}
+          
           <NavLink
             to="/admin/orders"
             className={({ isActive }) =>
@@ -76,5 +68,4 @@ function AdminLayout() {
     </div>
   );
 }
-
 export default AdminLayout;

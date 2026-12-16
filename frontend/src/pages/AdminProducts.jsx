@@ -1,10 +1,7 @@
-
 import { useEffect, useState } from 'react';
 import '../styles/AdminProducts.css';
-
 const PRODUCTS_API = 'http://localhost:3000/api/products';
 const CATEGORIES_API = 'http://localhost:3000/api/categories';
-
 const emptyForm = {
   name: '',
   description: '',
@@ -13,7 +10,6 @@ const emptyForm = {
   stock: '',
   image: null,
 };
-
 function AdminProducts() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -23,45 +19,36 @@ function AdminProducts() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
-
   const getToken = () =>
     localStorage.getItem('rapidshop_token') ||
     sessionStorage.getItem('rapidshop_token');
-
   const getHeaders = () => {
     const token = getToken();
     if (!token) throw new Error('Please log in with your admin account.');
     return { Authorization: `Bearer ${token}` };
   };
-
   const fetchProducts = async () => {
     const response = await fetch(PRODUCTS_API);
     const data = await response.json();
-
     if (!response.ok) {
       throw new Error(data.message || 'Unable to load products.');
     }
-
     setProducts(
       Array.isArray(data) ? data : data.products || []
     );
   };
-
   const fetchCategories = async () => {
     const response = await fetch(CATEGORIES_API, {
       headers: getHeaders(),
     });
     const data = await response.json();
-
     if (!response.ok) {
       throw new Error(data.message || 'Unable to load categories.');
     }
-
     setCategories(
       Array.isArray(data) ? data : data.categories || []
     );
   };
-
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -73,52 +60,41 @@ function AdminProducts() {
         setLoading(false);
       }
     };
-
     loadData();
   }, []);
-
   const handleChange = (event) => {
     const { name, value, files } = event.target;
-
     setForm((previous) => ({
       ...previous,
       [name]: name === 'image' ? files[0] || null : value,
     }));
   };
-
   const resetForm = () => {
     setForm(emptyForm);
     setEditingId(null);
-
     const fileInput = document.getElementById('admin-product-image');
     if (fileInput) fileInput.value = '';
   };
-
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError('');
     setMessage('');
-
     if (!form.name.trim() || !form.description.trim()) {
       setError('Please enter the product name and description.');
       return;
     }
-
     if (!form.category) {
       setError('Please select a category.');
       return;
     }
-
     if (!editingId && !form.image) {
       setError('Please select a product image.');
       return;
     }
-
     if (Number(form.price) <= 0 || form.price === '') {
       setError('Please enter a valid product price.');
       return;
     }
-
     if (
       form.stock === '' ||
       !Number.isInteger(Number(form.stock)) ||
@@ -127,43 +103,34 @@ function AdminProducts() {
       setError('Stock must be a whole number greater than or equal to zero.');
       return;
     }
-
     try {
       setSaving(true);
-
       const productData = new FormData();
       productData.append('name', form.name.trim());
       productData.append('description', form.description.trim());
       productData.append('price', form.price);
       productData.append('category', form.category);
       productData.append('stock', form.stock);
-
       if (form.image) {
         productData.append('image', form.image);
       }
-
       const url = editingId
         ? `${PRODUCTS_API}/${editingId}`
         : PRODUCTS_API;
-
       const response = await fetch(url, {
         method: editingId ? 'PUT' : 'POST',
         headers: getHeaders(),
         body: productData,
       });
-
       const data = await response.json();
-
       if (!response.ok) {
         throw new Error(data.message || 'Unable to save product.');
       }
-
       setMessage(
         editingId
           ? 'Product updated successfully!'
           : 'Product added successfully!'
       );
-
       resetForm();
       await fetchProducts();
     } catch (err) {
@@ -172,12 +139,10 @@ function AdminProducts() {
       setSaving(false);
     }
   };
-
   const handleEdit = (product) => {
     setError('');
     setMessage('');
     setEditingId(product._id);
-
     setForm({
       name: product.name || '',
       description: product.description || '',
@@ -189,50 +154,38 @@ function AdminProducts() {
       stock: product.stock ?? '',
       image: null,
     });
-
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
   const handleDelete = async (productId) => {
     const confirmed = window.confirm(
       'Are you sure you want to delete this product?'
     );
-
     if (!confirmed) return;
-
     try {
       setError('');
       setMessage('');
-
       const response = await fetch(`${PRODUCTS_API}/${productId}`, {
         method: 'DELETE',
         headers: getHeaders(),
       });
-
       const data = await response.json();
-
       if (!response.ok) {
         throw new Error(data.message || 'Unable to delete product.');
       }
-
       setMessage('Product deleted successfully!');
       setProducts((previous) =>
         previous.filter((product) => product._id !== productId)
       );
-
       if (editingId === productId) resetForm();
     } catch (err) {
       setError(err.message || 'Unable to delete product.');
     }
   };
-
   const formatPrice = (price) =>
     `₹${Number(price || 0).toLocaleString('en-IN')}`;
-
   if (loading) {
     return <div className="admin-products-message">Loading products...</div>;
   }
-
   return (
     <div className="admin-products-page">
       <div className="admin-products-header">
@@ -428,5 +381,4 @@ function AdminProducts() {
     </div>
   );
 }
-
 export default AdminProducts;

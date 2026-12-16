@@ -1,16 +1,10 @@
-
 import { useState } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import '../styles/Checkout.css';
-
 const ORDER_API_URL = 'http://localhost:3000/api/orders/checkout';
-
 function Checkout() {
   const location = useLocation();
-
   const checkoutItems = location.state?.checkoutItems || [];
-
-  // DELIVERY ADDRESS
   const [address, setAddress] = useState({
     fullName: '',
     phone: '',
@@ -21,21 +15,14 @@ function Checkout() {
     postalCode: '',
     country: 'India',
   });
-
   const [errors, setErrors] = useState({});
   const [savedAddress, setSavedAddress] = useState(false);
-
-  // PAYMENT METHOD
   const [paymentMethod, setPaymentMethod] = useState(
     'CASH_ON_DELIVERY'
   );
-
-  // ORDER STATES
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
   const [orderError, setOrderError] = useState('');
   const [placedOrder, setPlacedOrder] = useState(null);
-
-  // ORDER SUMMARY CALCULATIONS
   const subtotal = checkoutItems.reduce(
     (total, item) =>
       total + Number(item.price) * Number(item.quantity),
@@ -47,73 +34,54 @@ function Checkout() {
       total + Number(item.quantity),
     0
   );
-
   const deliveryCharge = 0;
   const grandTotal = subtotal + deliveryCharge;
 
   const formatPrice = (price) =>
     `₹${Number(price || 0).toLocaleString('en-IN')}`;
-
-  // HANDLE ADDRESS INPUT CHANGES
   const handleChange = (e) => {
     const { name, value } = e.target;
-
     setAddress((previous) => ({
       ...previous,
       [name]: value,
     }));
-
     setErrors((previous) => ({
       ...previous,
       [name]: '',
     }));
-
     setSavedAddress(false);
     setOrderError('');
   };
-
-  // VALIDATE DELIVERY ADDRESS
   const validateAddress = () => {
     const newErrors = {};
-
     if (!address.fullName.trim()) {
       newErrors.fullName = 'Please enter your full name.';
     }
-
     if (!/^[0-9]{10}$/.test(address.phone)) {
       newErrors.phone = 'Enter a valid 10-digit mobile number.';
     }
-
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address.email)) {
       newErrors.email = 'Enter a valid email address.';
     }
-
     if (!address.addressLine.trim()) {
       newErrors.addressLine = 'Please enter your delivery address.';
     }
-
     if (!address.city.trim()) {
       newErrors.city = 'Please enter your city.';
     }
-
     if (!address.state.trim()) {
       newErrors.state = 'Please enter your state.';
     }
-
     if (!/^[0-9]{6}$/.test(address.postalCode)) {
       newErrors.postalCode = 'Enter a valid 6-digit PIN code.';
     }
-
     if (!address.country.trim()) {
       newErrors.country = 'Please enter your country.';
     }
-
     setErrors(newErrors);
 
     return Object.keys(newErrors).length === 0;
   };
-
-  // SAVE ADDRESS
   const handleSaveAddress = (e) => {
     e.preventDefault();
 
@@ -121,57 +89,43 @@ function Checkout() {
       setSavedAddress(false);
       return;
     }
-
     setSavedAddress(true);
     setOrderError('');
   };
-
-  // PLACE ORDER - BACKEND API
   const handlePlaceOrder = async () => {
     setOrderError('');
-
     if (checkoutItems.length === 0) {
       setOrderError('Your checkout has no products.');
       return;
     }
-
     if (!validateAddress()) {
       setSavedAddress(false);
       setOrderError('Please correct your delivery address.');
       return;
     }
-
     setSavedAddress(true);
-
     if (paymentMethod !== 'CASH_ON_DELIVERY') {
       setOrderError('Currently, only Cash on Delivery is available.');
       return;
     }
-
     const token =
       localStorage.getItem('rapidshop_token') ||
       sessionStorage.getItem('rapidshop_token');
-
     if (!token) {
       setOrderError('Please login before placing your order.');
       return;
     }
-
-    // Get MongoDB product IDs from selected checkout items.
     const productIds = checkoutItems
       .map((item) => item.id || item._id || item.productId)
       .filter(Boolean);
-
     if (productIds.length !== checkoutItems.length) {
       setOrderError(
         'Some product IDs are missing. Please return to your cart and try again.'
       );
       return;
     }
-
     try {
       setIsPlacingOrder(true);
-
       const response = await fetch(ORDER_API_URL, {
         method: 'POST',
         headers: {
@@ -192,28 +146,18 @@ function Checkout() {
           productIds,
         }),
       });
-
       const data = await response.json();
-
       if (!response.ok) {
         throw new Error(
           data.message || 'Unable to place your order.'
         );
       }
-
       if (!data.order) {
         throw new Error(
           'The server did not return the order details.'
         );
       }
-
-      // Save the successful order in component state.
-      // The backend has already created the order and
-      // removed the purchased products from the cart.
-      setPlacedOrder(data.order);
-
       setOrderError('');
-
     } catch (error) {
       setOrderError(
         error.message || 'Something went wrong while placing your order.'
@@ -222,8 +166,6 @@ function Checkout() {
       setIsPlacingOrder(false);
     }
   };
-
-  // REUSABLE FIELD ERROR
   const FieldError = ({ name }) => (
     errors[name] ? (
       <small className="checkout-field-error">
@@ -231,11 +173,6 @@ function Checkout() {
       </small>
     ) : null
   );
-
-  // ==========================================
-  // ORDER SUCCESS / CONFIRMATION
-  // ==========================================
-
   if (placedOrder) {
     return (
       <div className="checkout-page">
@@ -287,8 +224,6 @@ function Checkout() {
   return (
     <div className="checkout-page">
 
-      {/* CHECKOUT HEADER */}
-
       <div className="checkout-header">
         <div>
           <span className="checkout-eyebrow">
@@ -304,8 +239,6 @@ function Checkout() {
 
         <div className="checkout-lock">🔒</div>
       </div>
-
-      {/* CHECKOUT PROGRESS */}
 
       <div className="checkout-progress">
 
@@ -330,8 +263,6 @@ function Checkout() {
 
       </div>
 
-      {/* EMPTY CHECKOUT */}
-
       {checkoutItems.length === 0 ? (
 
         <div className="checkout-empty">
@@ -350,11 +281,7 @@ function Checkout() {
 
         <div className="checkout-layout">
 
-          {/* LEFT SECTION */}
-
           <div className="checkout-main">
-
-            {/* DELIVERY ADDRESS */}
 
             <section className="checkout-card">
 
@@ -527,8 +454,6 @@ function Checkout() {
 
             </section>
 
-            {/* PAYMENT METHOD */}
-
             <section className="checkout-card">
 
               <div className="checkout-section-heading">
@@ -622,8 +547,6 @@ function Checkout() {
 
           </div>
 
-          {/* ORDER SUMMARY */}
-
           <aside className="checkout-summary">
 
             <span className="checkout-summary-eyebrow">
@@ -631,8 +554,6 @@ function Checkout() {
             </span>
 
             <h2>Order Summary</h2>
-
-            {/* SELECTED PRODUCTS */}
 
             <div className="checkout-summary-products">
 
@@ -678,8 +599,6 @@ function Checkout() {
 
             <div className="checkout-summary-divider"></div>
 
-            {/* PRICE BREAKDOWN */}
-
             <div className="checkout-summary-row">
               <span>Items ({totalQuantity})</span>
               <strong>{formatPrice(subtotal)}</strong>
@@ -702,14 +621,10 @@ function Checkout() {
 
             <div className="checkout-summary-divider"></div>
 
-            {/* GRAND TOTAL */}
-
             <div className="checkout-total">
               <span>Total Payable</span>
               <strong>{formatPrice(grandTotal)}</strong>
             </div>
-
-            {/* PLACE ORDER */}
 
             <button
               type="button"
@@ -745,5 +660,4 @@ function Checkout() {
     </div>
   );
 }
-
 export default Checkout;

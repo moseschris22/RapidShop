@@ -1,61 +1,47 @@
-
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/Profile.css';
-
 const API_URL = 'http://localhost:3000/api/auth/profile';
-
 function Profile() {
   const [isEditing, setIsEditing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-
   const [profile, setProfile] = useState({
     fullName: '',
     email: '',
     phone: '',
     countryCode: '+91',
   });
-
   const [editedProfile, setEditedProfile] = useState(profile);
-
   const getToken = () =>
     localStorage.getItem('rapidshop_token') ||
     sessionStorage.getItem('rapidshop_token');
-
-  // GET CUSTOMER PROFILE
   useEffect(() => {
     const fetchProfile = async () => {
       try {
         const token = getToken();
-
         if (!token) {
           setError('Please log in to view your profile.');
           setLoading(false);
           return;
         }
-
         const response = await fetch(API_URL, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
         });
-
         const data = await response.json();
-
         if (!response.ok) {
           throw new Error(data.message || 'Unable to retrieve profile.');
         }
-
         const userProfile = {
           fullName: data.user.name || '',
           email: data.user.email || '',
           phone: data.user.phone || '',
           countryCode: data.user.countryCode || '+91',
         };
-
         setProfile(userProfile);
         setEditedProfile(userProfile);
       } catch (err) {
@@ -64,24 +50,18 @@ function Profile() {
         setLoading(false);
       }
     };
-
     fetchProfile();
   }, []);
-
   const handleChange = (e) => {
     setEditedProfile({
       ...editedProfile,
       [e.target.name]: e.target.value,
     });
   };
-
-  // UPDATE CUSTOMER PROFILE
   const handleSave = async (e) => {
     e.preventDefault();
-
     setError('');
     setSuccess('');
-
     if (
       !editedProfile.fullName.trim() ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(editedProfile.email) ||
@@ -91,16 +71,12 @@ function Profile() {
       setError('Please enter valid profile information.');
       return;
     }
-
     try {
       setSaving(true);
-
       const token = getToken();
-
       if (!token) {
         throw new Error('Please log in again.');
       }
-
       const response = await fetch(API_URL, {
         method: 'PUT',
         headers: {
@@ -114,20 +90,16 @@ function Profile() {
           countryCode: editedProfile.countryCode,
         }),
       });
-
       const data = await response.json();
-
       if (!response.ok) {
         throw new Error(data.message || 'Profile update failed.');
       }
-
       const updatedProfile = {
         fullName: data.user.name,
         email: data.user.email,
         phone: data.user.phone || '',
         countryCode: data.user.countryCode || '+91',
       };
-
       setProfile(updatedProfile);
       setEditedProfile(updatedProfile);
       setIsEditing(false);
@@ -138,14 +110,12 @@ function Profile() {
       setSaving(false);
     }
   };
-
   const handleCancel = () => {
     setEditedProfile(profile);
     setIsEditing(false);
     setError('');
     setSuccess('');
   };
-
   if (loading) {
     return (
       <div className="profile-page">
@@ -153,7 +123,6 @@ function Profile() {
       </div>
     );
   }
-
   if (error && !profile.fullName) {
     return (
       <div className="profile-page">
@@ -162,7 +131,6 @@ function Profile() {
       </div>
     );
   }
-
   return (
     <div className="profile-page">
       <div className="profile-header">
@@ -370,5 +338,4 @@ function Profile() {
     </div>
   );
 }
-
 export default Profile;

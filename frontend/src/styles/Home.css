@@ -210,8 +210,6 @@
   color: #A33351;
 }
 
-/* ===== HORIZONTAL CATEGORY SCROLL ===== */
-
 .market-category-grid {
   display: flex;
   flex-wrap: nowrap;
@@ -289,8 +287,6 @@
   font-size: 11px;
   color: #F3DDE2;
 }
-
-/* ===== CATEGORY SIDE NAVIGATION BUTTONS ===== */
 
 .market-category-controls {
   display: flex;
@@ -413,8 +409,6 @@
     font-size: 17px;
   }
 }
-
-/* ===== BEST SELLERS ===== */
 
 .market-product-grid {
   display: grid;
@@ -575,8 +569,6 @@
   }
 }
 
-/* ===== SPECIAL OFFERS BANNER ===== */
-
 .market-deals-banner {
   max-width: 1340px;
   margin: 65px auto;
@@ -710,8 +702,6 @@
   }
 }
 
-/* ===== RAPIDSHOP BENEFITS ===== */
-
 .market-benefits {
   padding-top: 20px;
   padding-bottom: 25px;
@@ -796,8 +786,6 @@
     padding: 24px 18px;
   }
 }
-
-/* ===== FINAL SHOPPING CTA ===== */
 
 .market-final-cta {
   position: relative;
@@ -905,8 +893,6 @@
   color: rgba(255,255,255,0.12);
 }
 
-/* ===== RESPONSIVE DEALS AND CTA ===== */
-
 @media (max-width: 900px) {
   .market-final-cta {
     margin: 45px 20px;
@@ -935,8 +921,6 @@
     opacity: 0.3;
   }
 }
-
-/* ===== RAPIDSHOP TYPOGRAPHY POLISH ===== */
 
 .market-home h1,
 .market-home h2,
@@ -985,7 +969,6 @@
 .market-product-info h3 {
   font-weight: 750;
 }
-/* BEST SELLERS - HORIZONTAL SCROLL */
 .market-product-grid {
     display: flex;
     flex-wrap: nowrap;
@@ -997,14 +980,12 @@
     padding-bottom: 14px;
 }
 
-/* Keep product cards in one horizontal row */
 .market-product-card {
     flex: 0 0 307px;
     min-width: 307px;
     scroll-snap-align: start;
 }
 
-/* Same scrollbar style as Categories */
 .market-product-grid::-webkit-scrollbar {
     height: 6px;
 }

@@ -1,6 +1,4 @@
-
 const mongoose = require('mongoose');
-
 const userSchema = new mongoose.Schema(
     {
         name: {
@@ -10,7 +8,6 @@ const userSchema = new mongoose.Schema(
             minlength: 3,
             required: true
         },
-
         email: {
             type: String,
             required: true,
@@ -21,14 +18,12 @@ const userSchema = new mongoose.Schema(
             trim: true,
             match: [/^\S+@\S+\.\S+$/, 'Please enter a valid email id']
         },
-
         password: {
             type: String,
             minlength: 8,
             required: true,
             match: /^\S+$/
         },
-
         phone: {
             type: String,
             default: '',
@@ -39,12 +34,10 @@ const userSchema = new mongoose.Schema(
                 message: 'Phone number must contain exactly 10 digits'
             }
         },
-
         countryCode: {
             type: String,
             default: '+91'
         },
-
         role: {
             type: String,
             enum: ['customer', 'admin'],
@@ -55,5 +48,4 @@ const userSchema = new mongoose.Schema(
         timestamps: true
     }
 );
-
 module.exports = mongoose.model('User', userSchema);

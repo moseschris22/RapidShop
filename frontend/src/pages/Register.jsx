@@ -1,17 +1,13 @@
-
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/Register.css';
-
 const API_URL = 'http://localhost:3000/api/auth/register';
-
 function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
-
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -20,39 +16,29 @@ function Register() {
     password: '',
     confirmPassword: '',
   });
-
   const [errors, setErrors] = useState({});
-
   const handleChange = (e) => {
     const { name, value } = e.target;
-
     if (name === 'phone' && !/^\d{0,10}$/.test(value)) {
       return;
     }
-
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-
     setErrors((prev) => ({
       ...prev,
       [name]: '',
     }));
-
     setServerError('');
     setSuccessMessage('');
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     const newErrors = {};
-
     if (!formData.fullName.trim()) {
       newErrors.fullName = 'Please enter your full name.';
     }
-
     if (!formData.email.trim()) {
       newErrors.email = 'Please enter your email address.';
     } else if (
@@ -60,11 +46,9 @@ function Register() {
     ) {
       newErrors.email = 'Please enter a valid email address.';
     }
-
     if (!/^\d{10}$/.test(formData.phone)) {
       newErrors.phone = 'Phone number must contain exactly 10 digits.';
     }
-
     if (formData.password.length < 8) {
       newErrors.password = 'Password must contain at least 8 characters.';
     } else if (!/[0-9]/.test(formData.password)) {
@@ -73,22 +57,17 @@ function Register() {
       newErrors.password =
         'Password must contain at least one special character.';
     }
-
     if (formData.password !== formData.confirmPassword) {
       newErrors.confirmPassword = 'Passwords do not match.';
     }
-
     setErrors(newErrors);
     setServerError('');
     setSuccessMessage('');
-
     if (Object.keys(newErrors).length > 0) {
       return;
     }
-
     try {
       setLoading(true);
-
       const response = await fetch(API_URL, {
         method: 'POST',
         headers: {
@@ -100,19 +79,15 @@ function Register() {
           password: formData.password,
         }),
       });
-
       const data = await response.json();
-
       if (!response.ok) {
         throw new Error(
           data.message || data.error || 'Registration failed.'
         );
       }
-
       setSuccessMessage(
         'Your account has been created successfully! Please sign in.'
       );
-
       setFormData({
         fullName: '',
         email: '',
@@ -121,7 +96,6 @@ function Register() {
         password: '',
         confirmPassword: '',
       });
-
       setErrors({});
     } catch (error) {
       setServerError(
@@ -131,7 +105,6 @@ function Register() {
       setLoading(false);
     }
   };
-
   return (
     <div className="register-page">
       <div className="register-container">
@@ -341,5 +314,4 @@ function Register() {
     </div>
   );
 }
-
 export default Register;

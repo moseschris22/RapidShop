@@ -1,8 +1,4 @@
 
-/* =====================================
-   CATEGORY PRODUCTS PAGE
-===================================== */
-
 .category-page {
   min-height: 100vh;
   padding: 24px 5% 80px;
@@ -29,8 +25,6 @@
 .category-breadcrumb a:hover {
   color: #8A2541;
 }
-
-/* CATEGORY HERO */
 
 .category-hero {
   position: relative;
@@ -98,8 +92,6 @@
   color: #FFFFFF;
 }
 
-/* SECTION HEADING */
-
 .category-results-heading {
   display: flex;
   justify-content: space-between;
@@ -129,8 +121,6 @@
 .category-results-heading > a:hover {
   color: #8A2541;
 }
-
-/* PRODUCT GRID */
 
 .category-product-grid {
   display: grid;
@@ -247,8 +237,6 @@
   background: #4C081C;
 }
 
-/* EMPTY CATEGORY */
-
 .category-empty,
 .category-not-found {
   padding: 65px 20px;
@@ -278,8 +266,6 @@
   text-decoration: none;
   font-weight: 700;
 }
-
-/* RESPONSIVE DESIGN */
 
 @media (max-width: 1000px) {
   .category-product-grid {

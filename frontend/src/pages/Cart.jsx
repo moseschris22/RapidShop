@@ -1,32 +1,22 @@
-
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import '../styles/Cart.css';
-
 const API_URL = 'http://localhost:3000/api';
-
 function Cart() {
   const navigate = useNavigate();
-
   const [cartItems, setCartItems] = useState([]);
   const [selectedIds, setSelectedIds] = useState([]);
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
-
-  // Get the logged-in customer's token
   const getToken = () =>
     localStorage.getItem('rapidshop_token') ||
     sessionStorage.getItem('rapidshop_token');
-
-  // Common API request function
   const apiRequest = async (endpoint, options = {}) => {
     const token = getToken();
-
     if (!token) {
       throw new Error('Please login to access your shopping cart.');
     }
-
     const response = await fetch(`${API_URL}${endpoint}`, {
       ...options,
       headers: {
@@ -35,27 +25,20 @@ function Cart() {
         ...options.headers,
       },
     });
-
     const data = await response.json();
 
     if (!response.ok) {
       throw new Error(data.message || 'Something went wrong.');
     }
-
     return data;
   };
-
-  // Load cart from MongoDB
   const fetchCart = async () => {
     try {
       setLoading(true);
       setMessage('');
-
       const data = await apiRequest('/cart');
-
       const items = (data.items || []).map((item) => {
         const product = item.product;
-
         return {
           id: product._id,
           name: product.name,
@@ -67,7 +50,6 @@ function Cart() {
           quantity: Number(item.quantity),
         };
       });
-
       setCartItems(items);
     } catch (error) {
       setMessage(error.message);
@@ -76,12 +58,9 @@ function Cart() {
       setLoading(false);
     }
   };
-
   useEffect(() => {
     fetchCart();
   }, []);
-
-  // Select or deselect a product
   const toggleSelection = (id) => {
     setSelectedIds((previous) =>
       previous.includes(id)
@@ -89,8 +68,6 @@ function Cart() {
         : [...previous, id]
     );
   };
-
-  // Select or deselect all products
   const toggleSelectAll = () => {
     if (selectedIds.length === cartItems.length) {
       setSelectedIds([]);
@@ -98,30 +75,21 @@ function Cart() {
       setSelectedIds(cartItems.map((item) => item.id));
     }
   };
-
   const selectedItems = cartItems.filter((item) =>
     selectedIds.includes(item.id)
   );
-
-  // Update quantity in MongoDB
   const updateQuantity = async (id, change) => {
     const item = cartItems.find((product) => product.id === id);
-
     if (!item) return;
-
     const newQuantity = item.quantity + change;
-
     if (newQuantity < 1) return;
-
     if (newQuantity > item.stock) {
       setMessage(`Only ${item.stock} units are available for ${item.name}.`);
       return;
     }
-
     try {
       setUpdating(true);
       setMessage('');
-
       await apiRequest('/cart/update', {
         method: 'PUT',
         body: JSON.stringify({
@@ -129,7 +97,6 @@ function Cart() {
           quantity: newQuantity,
         }),
       });
-
       setCartItems((previous) =>
         previous.map((product) =>
           product.id === id
@@ -143,26 +110,20 @@ function Cart() {
       setUpdating(false);
     }
   };
-
-  // Remove product from MongoDB
   const removeItem = async (id) => {
     try {
       setUpdating(true);
       setMessage('');
-
       await apiRequest('/cart/remove', {
         method: 'DELETE',
         body: JSON.stringify({ productId: id }),
       });
-
       setCartItems((previous) =>
         previous.filter((item) => item.id !== id)
       );
-
       setSelectedIds((previous) =>
         previous.filter((selectedId) => selectedId !== id)
       );
-
       setMessage('Product removed from your cart.');
     } catch (error) {
       setMessage(error.message);
@@ -170,11 +131,8 @@ function Cart() {
       setUpdating(false);
     }
   };
-
-  // Clear all products from MongoDB cart
   const clearCart = async () => {
     if (cartItems.length === 0) return;
-
     try {
       setUpdating(true);
       setMessage('');
@@ -187,7 +145,6 @@ function Cart() {
           })
         )
       );
-
       setCartItems([]);
       setSelectedIds([]);
       setMessage('Your cart has been cleared.');
@@ -198,38 +155,29 @@ function Cart() {
       setUpdating(false);
     }
   };
-
-  // Price calculations
   const totalItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
-
   const selectedQuantity = selectedItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
-
   const selectedSubtotal = selectedItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0
   );
-
   const fullSubtotal = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0
   );
-
   const formatPrice = (price) =>
     `₹${Number(price).toLocaleString('en-IN')}`;
-
-  // Prepare selected products for checkout
   const goToCheckout = (items, mode) => {
     if (items.length === 0) {
       setMessage('Please select at least one product.');
       return;
     }
-
     navigate('/checkout', {
       state: {
         checkoutMode: mode,
@@ -238,20 +186,15 @@ function Cart() {
       },
     });
   };
-
   const handleBuySelected = () => {
     goToCheckout(selectedItems, 'selected');
   };
-
   const handleBuyAll = () => {
     goToCheckout(cartItems, 'all');
   };
-
   const allSelected =
     cartItems.length > 0 &&
     selectedIds.length === cartItems.length;
-
-  // Loading screen
   if (loading) {
     return (
       <div className="cart-page">
@@ -262,7 +205,6 @@ function Cart() {
       </div>
     );
   }
-
   return (
     <div className="cart-page">
 
@@ -485,5 +427,4 @@ function Cart() {
     </div>
   );
 }
-
 export default Cart;

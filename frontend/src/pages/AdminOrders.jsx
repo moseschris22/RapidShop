@@ -1,10 +1,7 @@
-
 import { useEffect, useState } from 'react';
 import '../styles/AdminOrders.css';
-
 const API_URL = 'http://localhost:3000/api/orders/admin/all';
 const STATUS_API = 'http://localhost:3000/api/orders/admin';
-
 const STATUSES = [
   'PLACED',
   'PROCESSING',
@@ -12,7 +9,6 @@ const STATUSES = [
   'DELIVERED',
   'CANCELLED',
 ];
-
 function AdminOrders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -21,47 +17,35 @@ function AdminOrders() {
   const [updatingId, setUpdatingId] = useState(null);
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [statusChanges, setStatusChanges] = useState({});
-
   const getToken = () =>
     localStorage.getItem('rapidshop_token') ||
     sessionStorage.getItem('rapidshop_token');
-
   const getHeaders = () => {
     const token = getToken();
-
     if (!token) {
       throw new Error('Please login with your admin account.');
     }
-
     return {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
     };
   };
-
   const fetchOrders = async () => {
     const response = await fetch(API_URL, {
       headers: getHeaders(),
     });
-
     const data = await response.json();
-
     if (!response.ok) {
       throw new Error(data.message || 'Unable to retrieve orders.');
     }
-
     const fetchedOrders = data.orders || [];
     setOrders(fetchedOrders);
-
     const initialStatuses = {};
-
     fetchedOrders.forEach((order) => {
       initialStatuses[order._id] = order.orderStatus || 'PLACED';
     });
-
     setStatusChanges(initialStatuses);
   };
-
   useEffect(() => {
     const loadOrders = async () => {
       try {
@@ -72,25 +56,20 @@ function AdminOrders() {
         setLoading(false);
       }
     };
-
     loadOrders();
   }, []);
-
   const handleStatusChange = (orderId, status) => {
     setStatusChanges((previous) => ({
       ...previous,
       [orderId]: status,
     }));
   };
-
   const updateStatus = async (orderId) => {
     const newStatus = statusChanges[orderId];
-
     try {
       setError('');
       setMessage('');
       setUpdatingId(orderId);
-
       const response = await fetch(
         `${STATUS_API}/${orderId}/status`,
         {
@@ -101,13 +80,10 @@ function AdminOrders() {
           }),
         }
       );
-
       const data = await response.json();
-
       if (!response.ok) {
         throw new Error(data.message || 'Unable to update order status.');
       }
-
       setOrders((previous) =>
         previous.map((order) =>
           order._id === orderId
@@ -118,7 +94,6 @@ function AdminOrders() {
             : order
         )
       );
-
       setMessage('Order status updated successfully!');
     } catch (err) {
       setError(err.message || 'Unable to update order status.');
@@ -126,13 +101,10 @@ function AdminOrders() {
       setUpdatingId(null);
     }
   };
-
   const formatPrice = (price) =>
     `₹${Number(price || 0).toLocaleString('en-IN')}`;
-
   const formatDate = (date) => {
     if (!date) return 'N/A';
-
     return new Date(date).toLocaleString('en-IN', {
       day: 'numeric',
       month: 'short',
@@ -141,23 +113,17 @@ function AdminOrders() {
       minute: '2-digit',
     });
   };
-
   const formatStatus = (status) =>
     String(status || 'PLACED').replaceAll('_', ' ');
-
-  // FORMAT PAYMENT METHOD
   const formatPaymentMethod = (method) => {
     if (!method) return 'N/A';
-
     const paymentMethods = {
       CASH_ON_DELIVERY: 'Cash on Delivery',
       COD: 'Cash on Delivery',
       ONLINE: 'Online Payment',
     };
-
     return paymentMethods[method.toUpperCase()] || method.replaceAll('_', ' ');
   };
-
   if (loading) {
     return (
       <div className="admin-orders-message">
@@ -165,7 +131,6 @@ function AdminOrders() {
       </div>
     );
   }
-
   return (
     <div className="admin-orders-page">
 
@@ -304,8 +269,7 @@ function AdminOrders() {
           </div>
         )}
       </section>
-
-      {/* ORDER DETAILS MODAL */}
+      
       {selectedOrder && (
         <div
           className="admin-order-modal-overlay"
@@ -412,5 +376,4 @@ function AdminOrders() {
     </div>
   );
 }
-
 export default AdminOrders;

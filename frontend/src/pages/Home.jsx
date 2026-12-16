@@ -1,26 +1,15 @@
-
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/Home.css';
-
 function Home() {
-  // CATEGORY STATES
   const [categories, setCategories] = useState([]);
   const [categoryLoading, setCategoryLoading] = useState(true);
   const [categoryError, setCategoryError] = useState('');
-
-  // PRODUCT STATES
   const [products, setProducts] = useState([]);
   const [productLoading, setProductLoading] = useState(true);
   const [productError, setProductError] = useState('');
-
-  // CATEGORY SCROLL REFERENCE
   const categoryScrollRef = useRef(null);
-
-  // PRODUCT SCROLL REFERENCE
   const productScrollRef = useRef(null);
-
-  // SCROLL CATEGORY CARDS LEFT OR RIGHT
   const scrollCategories = (direction) => {
     if (categoryScrollRef.current) {
       categoryScrollRef.current.scrollBy({
@@ -29,8 +18,6 @@ function Home() {
       });
     }
   };
-
-  // SCROLL PRODUCT CARDS LEFT OR RIGHT
   const scrollProducts = (direction) => {
     if (productScrollRef.current) {
       productScrollRef.current.scrollBy({
@@ -39,8 +26,6 @@ function Home() {
       });
     }
   };
-
-  // FETCH CATEGORIES FROM DATABASE
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -51,17 +36,13 @@ function Home() {
         if (!response.ok) {
           throw new Error('Failed to fetch categories');
         }
-
         const data = await response.json();
-
         const categoryList = Array.isArray(data)
           ? data
           : data.categories || [];
-
         setCategories(categoryList);
       } catch (error) {
         console.error('Category fetching error:', error);
-
         setCategoryError(
           'Unable to load categories. Please try again.'
         );
@@ -72,28 +53,21 @@ function Home() {
 
     fetchCategories();
   }, []);
-
-  // FETCH PRODUCTS FROM DATABASE
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         const response = await fetch(
           'http://localhost:3000/api/products'
         );
-
         if (!response.ok) {
           throw new Error('Failed to fetch products');
         }
-
         const data = await response.json();
-
         setProducts(
           Array.isArray(data.products) ? data.products : []
         );
-
       } catch (error) {
         console.error('Product fetching error:', error);
-
         setProductError(
           'Unable to load products. Please try again.'
         );
@@ -101,14 +75,10 @@ function Home() {
         setProductLoading(false);
       }
     };
-
     fetchProducts();
   }, []);
-
   return (
     <div className="market-home">
-
-      {/* HERO BANNER */}
       <section className="market-hero">
 
         <div className="market-hero-content">
@@ -164,7 +134,6 @@ function Home() {
 
       </section>
 
-      {/* PROMO STRIP */}
       <section className="market-promo-strip">
 
         <div>
@@ -184,7 +153,6 @@ function Home() {
 
       </section>
 
-      {/* DYNAMIC CATEGORY SECTION */}
       <section className="market-section">
 
         <div className="market-section-heading">
@@ -199,7 +167,6 @@ function Home() {
             <p>Find what you need, all in one place.</p>
           </div>
 
-          {/* CATEGORY NAVIGATION BUTTONS */}
           <div className="market-category-controls">
 
             <button
@@ -279,7 +246,6 @@ function Home() {
 
       </section>
 
-      {/* DYNAMIC BEST SELLERS SECTION */}
       <section className="market-section market-best-sellers">
 
         <div className="market-section-heading">
@@ -294,7 +260,6 @@ function Home() {
             <p>Explore products from our collection.</p>
           </div>
 
-          {/* PRODUCT NAVIGATION BUTTONS */}
           <div className="market-category-controls">
 
             <button
@@ -409,8 +374,6 @@ function Home() {
         )}
 
       </section>
-
-      {/* SPECIAL OFFERS BANNER */}
       <section className="market-deals-banner">
 
         <div className="market-deals-content">
@@ -452,7 +415,6 @@ function Home() {
 
       </section>
 
-      {/* WHY SHOP WITH RAPIDSHOP */}
       <section className="market-section market-benefits">
 
         <div className="market-benefits-heading">
@@ -507,7 +469,6 @@ function Home() {
 
       </section>
 
-      {/* FINAL SHOPPING CTA */}
       <section className="market-final-cta">
 
         <div className="market-final-cta-content">
@@ -545,5 +506,4 @@ function Home() {
     </div>
   );
 }
-
 export default Home;

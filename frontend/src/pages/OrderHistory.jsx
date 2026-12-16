@@ -1,29 +1,22 @@
-
 import { useEffect, useState } from 'react';
 import '../styles/OrderHistory.css';
-
 const API_URL = 'http://localhost:3000/api/orders/my-orders';
-
 function OrderHistory() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-
   useEffect(() => {
     const fetchOrders = async () => {
       try {
         setLoading(true);
         setError('');
-
         const token =
           localStorage.getItem('rapidshop_token') ||
           sessionStorage.getItem('rapidshop_token');
-
         if (!token) {
           setError('Please login to view your orders.');
           return;
         }
-
         const response = await fetch(API_URL, {
           method: 'GET',
           headers: {
@@ -31,13 +24,11 @@ function OrderHistory() {
             'Content-Type': 'application/json',
           },
         });
-
         const data = await response.json();
 
         if (!response.ok) {
           throw new Error(data.message || 'Failed to load orders.');
         }
-
         setOrders(Array.isArray(data.orders) ? data.orders : []);
       } catch (err) {
         setError(err.message || 'Something went wrong.');
@@ -45,10 +36,8 @@ function OrderHistory() {
         setLoading(false);
       }
     };
-
     fetchOrders();
   }, []);
-
   if (loading) {
     return (
       <div className="order-history-page">
@@ -56,7 +45,6 @@ function OrderHistory() {
       </div>
     );
   }
-
   if (error) {
     return (
       <div className="order-history-page">
@@ -65,14 +53,12 @@ function OrderHistory() {
       </div>
     );
   }
-
   return (
     <div className="order-history-page">
       <div className="order-history-header">
         <h1>My Orders</h1>
         <p>Track and view your previous purchases.</p>
       </div>
-
       {orders.length === 0 ? (
         <div className="order-history-empty">
           <h2>No orders yet</h2>
@@ -91,12 +77,10 @@ function OrderHistory() {
                       : 'Date unavailable'}
                   </p>
                 </div>
-
                 <span className={`order-status ${String(order.orderStatus || 'PLACED').toLowerCase()}`}>
                   {order.orderStatus || 'PLACED'}
                 </span>
               </div>
-
               <div className="order-history-products">
                 {(order.items || []).map((item, index) => (
                   <div className="order-history-product" key={item._id || index}>
@@ -104,7 +88,6 @@ function OrderHistory() {
                       src={item.product?.image || '/placeholder.png'}
                       alt={item.product?.name || 'Product'}
                     />
-
                     <div>
                       <h4>{item.product?.name || 'Product unavailable'}</h4>
                       <p>Quantity: {item.quantity}</p>
@@ -132,5 +115,4 @@ function OrderHistory() {
     </div>
   );
 }
-
 export default OrderHistory;

@@ -1,88 +1,60 @@
-
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import '../styles/Products.css';
-
 const API_URL = 'http://localhost:3000/api/products';
 const CATEGORY_API_URL = 'http://localhost:3000/api/categories';
-
 const quickPrices = [
   { label: 'Under ₹1,000', min: 0, max: 999 },
   { label: '₹1,000 – ₹2,000', min: 1000, max: 2000 },
   { label: '₹2,000 – ₹5,000', min: 2000, max: 5000 },
   { label: 'Above ₹5,000', min: 5001, max: Infinity },
 ];
-
 function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
-
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
-
   const [loading, setLoading] = useState(true);
   const [categoryLoading, setCategoryLoading] = useState(true);
-
   const [error, setError] = useState('');
   const [categoryError, setCategoryError] = useState('');
-
   const [retryCount, setRetryCount] = useState(0);
   const [categoryRetryCount, setCategoryRetryCount] = useState(0);
-
   const [category, setCategory] = useState(
     searchParams.get('category') || 'All Products'
   );
-
   const [search, setSearch] = useState(
     searchParams.get('search') || ''
   );
-
   const [sort, setSort] = useState('featured');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
   const [quickPrice, setQuickPrice] = useState('');
-
-  // ==========================================
-  // SYNC SEARCH AND CATEGORY WITH URL
-  // ==========================================
-
   useEffect(() => {
     setSearch(searchParams.get('search') || '');
     setCategory(searchParams.get('category') || 'All Products');
   }, [searchParams]);
-
-  // ==========================================
-  // FETCH CATEGORIES FROM MONGODB
-  // ==========================================
-
   useEffect(() => {
     const controller = new AbortController();
-
     const fetchCategories = async () => {
       try {
         setCategoryLoading(true);
         setCategoryError('');
-
         const response = await fetch(CATEGORY_API_URL, {
           method: 'GET',
           signal: controller.signal,
         });
-
         const data = await response.json();
-
         if (!response.ok) {
           throw new Error(
             data.message || 'Failed to retrieve categories'
           );
         }
-
         const categoryList = Array.isArray(data)
           ? data
           : data.categories || [];
-
         if (!Array.isArray(categoryList)) {
           throw new Error('Invalid category data received from server');
         }
-
         setCategories(categoryList);
       } catch (err) {
         if (err.name !== 'AbortError') {
@@ -97,41 +69,29 @@ function Products() {
         }
       }
     };
-
     fetchCategories();
 
     return () => controller.abort();
   }, [categoryRetryCount]);
-
-  // ==========================================
-  // FETCH PRODUCTS FROM MONGODB
-  // ==========================================
-
   useEffect(() => {
     const controller = new AbortController();
-
     const fetchProducts = async () => {
       try {
         setLoading(true);
         setError('');
-
         const response = await fetch(API_URL, {
           method: 'GET',
           signal: controller.signal,
         });
-
         const data = await response.json();
-
         if (!response.ok) {
           throw new Error(
             data.message || 'Failed to retrieve products'
           );
         }
-
         if (!Array.isArray(data.products)) {
           throw new Error('Invalid product data received from server');
         }
-
         setProducts(data.products);
       } catch (err) {
         if (err.name !== 'AbortError') {
@@ -144,63 +104,42 @@ function Products() {
         }
       }
     };
-
     fetchProducts();
-
     return () => controller.abort();
   }, [retryCount]);
-
-  // ==========================================
-  // FILTER AND SORT PRODUCTS
-  // ==========================================
-
   const filteredProducts = useMemo(() => {
     let result = [...products];
-
-    // CATEGORY FILTER
     if (category !== 'All Products') {
       result = result.filter(
         product => product.category?.name === category
       );
     }
-
-    // SEARCH FILTER
     if (search.trim()) {
       const searchValue = search.trim().toLowerCase();
-
       result = result.filter(product =>
         product.name?.toLowerCase().includes(searchValue) ||
         product.description?.toLowerCase().includes(searchValue)
       );
     }
-
-    // QUICK PRICE FILTER
     const selectedQuickPrice = quickPrices.find(
       item => item.label === quickPrice
     );
-
     if (selectedQuickPrice) {
       result = result.filter(product =>
         product.price >= selectedQuickPrice.min &&
         product.price <= selectedQuickPrice.max
       );
     }
-
-    // CUSTOM MINIMUM PRICE
     if (minPrice !== '') {
       result = result.filter(
         product => product.price >= Number(minPrice)
       );
     }
-
-    // CUSTOM MAXIMUM PRICE
     if (maxPrice !== '') {
       result = result.filter(
         product => product.price <= Number(maxPrice)
       );
     }
-
-    // SORTING
     if (sort === 'low') {
       result.sort((a, b) => a.price - b.price);
     } else if (sort === 'high') {
@@ -210,7 +149,6 @@ function Products() {
         (a, b) => (b.rating || 0) - (a.rating || 0)
       );
     }
-
     return result;
   }, [
     products,
@@ -221,11 +159,6 @@ function Products() {
     maxPrice,
     quickPrice,
   ]);
-
-  // ==========================================
-  // CLEAR FILTERS
-  // ==========================================
-
   const clearFilters = () => {
     setCategory('All Products');
     setSearch('');
@@ -236,11 +169,6 @@ function Products() {
 
     setSearchParams({});
   };
-
-  // ==========================================
-  // LOADING SCREEN
-  // ==========================================
-
   if (loading) {
     return (
       <div className="catalog-page">
@@ -251,11 +179,6 @@ function Products() {
       </div>
     );
   }
-
-  // ==========================================
-  // ERROR SCREEN
-  // ==========================================
-
   if (error) {
     return (
       <div className="catalog-page">
@@ -270,10 +193,6 @@ function Products() {
       </div>
     );
   }
-
-  // ==========================================
-  // MAIN PAGE
-  // ==========================================
 
   return (
     <div className="catalog-page">
@@ -298,8 +217,6 @@ function Products() {
 
       <section className="catalog-layout">
 
-        {/* FILTER SIDEBAR */}
-
         <aside className="catalog-sidebar">
 
           <div className="catalog-filter-heading">
@@ -307,12 +224,8 @@ function Products() {
             <button onClick={clearFilters}>Clear All</button>
           </div>
 
-          {/* DYNAMIC DATABASE CATEGORIES */}
-
           <div className="catalog-filter-group">
             <h4>Categories</h4>
-
-            {/* ALL PRODUCTS */}
 
             <button
               className={`catalog-filter-option ${
@@ -330,13 +243,9 @@ function Products() {
               <span>›</span>
             </button>
 
-            {/* CATEGORY LOADING */}
-
             {categoryLoading && (
               <p>Loading categories...</p>
             )}
-
-            {/* CATEGORY ERROR */}
 
             {categoryError && (
               <div>
@@ -352,8 +261,6 @@ function Products() {
                 </button>
               </div>
             )}
-
-            {/* CATEGORIES FROM DATABASE */}
 
             {!categoryLoading &&
               !categoryError &&
@@ -377,8 +284,6 @@ function Products() {
               ))}
 
           </div>
-
-          {/* PRICE FILTER */}
 
           <div className="catalog-filter-group">
             <h4>Price Range</h4>
@@ -442,8 +347,6 @@ function Products() {
 
         </aside>
 
-        {/* PRODUCT SECTION */}
-
         <main className="catalog-main">
 
           <div className="catalog-toolbar">
@@ -463,8 +366,6 @@ function Products() {
             </select>
           </div>
 
-          {/* SEARCH */}
-
           <div className="catalog-search">
             <span>⌕</span>
 
@@ -475,8 +376,6 @@ function Products() {
               onChange={e => setSearch(e.target.value)}
             />
           </div>
-
-          {/* ACTIVE FILTERS */}
 
           <div className="catalog-active-filters">
 
@@ -499,8 +398,6 @@ function Products() {
             )}
 
           </div>
-
-          {/* PRODUCT GRID */}
 
           {filteredProducts.length > 0 ? (
 
@@ -548,8 +445,6 @@ function Products() {
                       >
                         {product.name}
                       </Link>
-
-                      {/* RATING - SHOW ONLY IF REVIEWS EXIST */}
 
                       {Number(product.numReviews) > 0 && (
                         <div className="catalog-product-rating">
@@ -612,5 +507,4 @@ function Products() {
     </div>
   );
 }
-
 export default Products;

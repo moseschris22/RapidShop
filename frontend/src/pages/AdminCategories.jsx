@@ -1,14 +1,10 @@
-
 import { useEffect, useState } from 'react';
 import '../styles/AdminCategories.css';
-
 const API_URL = 'http://localhost:3000/api/categories';
-
 const emptyForm = {
   name: '',
   description: '',
 };
-
 function AdminCategories() {
   const [categories, setCategories] = useState([]);
   const [form, setForm] = useState(emptyForm);
@@ -19,34 +15,26 @@ function AdminCategories() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
-
   const getToken = () =>
     localStorage.getItem('rapidshop_token') ||
     sessionStorage.getItem('rapidshop_token');
-
   const getHeaders = () => {
     const token = getToken();
-
     if (!token) {
       throw new Error('Please login with your admin account.');
     }
-
     return {
       Authorization: `Bearer ${token}`,
     };
   };
-
   const fetchCategories = async () => {
     const response = await fetch(API_URL);
     const data = await response.json();
-
     if (!response.ok) {
       throw new Error(data.message || 'Unable to retrieve categories.');
     }
-
     setCategories(data.categories || []);
   };
-
   useEffect(() => {
     const loadCategories = async () => {
       try {
@@ -57,10 +45,8 @@ function AdminCategories() {
         setLoading(false);
       }
     };
-
     loadCategories();
   }, []);
-
   const handleChange = (event) => {
     const { name, value } = event.target;
 
@@ -69,70 +55,53 @@ function AdminCategories() {
       [name]: value,
     }));
   };
-
-  // SELECT CATEGORY IMAGE
   const handleImageChange = (event) => {
     const selectedImage = event.target.files?.[0];
-
     if (!selectedImage) return;
-
     if (!selectedImage.type.startsWith('image/')) {
       setError('Please select a valid image file.');
       event.target.value = '';
       return;
     }
-
     if (selectedImage.size > 5 * 1024 * 1024) {
       setError('Image size must not exceed 5 MB.');
       event.target.value = '';
       return;
     }
-
     setError('');
     setImage(selectedImage);
     setImagePreview(URL.createObjectURL(selectedImage));
   };
-
   const resetForm = () => {
     setForm(emptyForm);
     setImage(null);
     setImagePreview('');
     setEditingId(null);
   };
-
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError('');
     setMessage('');
-
     if (form.name.trim().length < 2 || form.name.trim().length > 50) {
       setError('Category name must be between 2 and 50 characters.');
       return;
     }
-
     if (form.description.trim().length > 500) {
       setError('Description cannot exceed 500 characters.');
       return;
     }
-
     if (!editingId && !image) {
       setError('Please select a category image.');
       return;
     }
-
     try {
       setSaving(true);
-
-      // SEND FORM DATA AS MULTIPART FORM DATA
       const formData = new FormData();
-
       formData.append('name', form.name.trim());
       formData.append('description', form.description.trim());
-
       if (image) {
         formData.append('image', image);
       }
-
       const response = await fetch(
         editingId ? `${API_URL}/${editingId}` : API_URL,
         {
@@ -141,82 +110,63 @@ function AdminCategories() {
           body: formData,
         }
       );
-
       const data = await response.json();
-
       if (!response.ok) {
         throw new Error(data.message || 'Unable to save category.');
       }
-
       setMessage(
         editingId
           ? 'Category updated successfully!'
           : 'Category created successfully!'
       );
-
       resetForm();
       await fetchCategories();
-
     } catch (err) {
       setError(err.message || 'Something went wrong.');
     } finally {
       setSaving(false);
     }
   };
-
   const handleEdit = (category) => {
     setError('');
     setMessage('');
     setEditingId(category._id);
-
     setForm({
       name: category.name || '',
       description: category.description || '',
     });
-
     setImage(null);
     setImagePreview(category.image || '');
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
   const handleDelete = async (id) => {
     const confirmed = window.confirm(
       'Are you sure you want to delete this category?'
     );
-
     if (!confirmed) return;
-
     try {
       setError('');
       setMessage('');
-
       const response = await fetch(`${API_URL}/${id}`, {
         method: 'DELETE',
         headers: getHeaders(),
       });
-
       const data = await response.json();
-
       if (!response.ok) {
         throw new Error(data.message || 'Unable to delete category.');
       }
-
       setMessage('Category deleted successfully!');
-
       setCategories((previous) =>
         previous.filter((category) => category._id !== id)
       );
-
       if (editingId === id) {
         resetForm();
       }
-
     } catch (err) {
       setError(err.message || 'Unable to delete category.');
     }
   };
-
   if (loading) {
     return (
       <div className="admin-categories-message">
@@ -224,7 +174,6 @@ function AdminCategories() {
       </div>
     );
   }
-
   return (
     <div className="admin-categories-page">
 
@@ -250,8 +199,7 @@ function AdminCategories() {
           {message}
         </div>
       )}
-
-      {/* CATEGORY FORM */}
+      
       <section className="admin-category-form-card">
 
         <h2>{editingId ? 'Edit Category' : 'Add New Category'}</h2>
@@ -291,8 +239,7 @@ function AdminCategories() {
               maxLength="500"
             />
           </div>
-
-          {/* CATEGORY IMAGE */}
+          
           <div className="admin-category-field">
             <label htmlFor="category-image">
               Category Image
@@ -345,8 +292,7 @@ function AdminCategories() {
 
         </form>
       </section>
-
-      {/* CATEGORY LIST */}
+      
       <section className="admin-category-list-card">
 
         <h2>All Categories</h2>
@@ -435,5 +381,4 @@ function AdminCategories() {
     </div>
   );
 }
-
 export default AdminCategories;

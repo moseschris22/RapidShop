@@ -1,11 +1,8 @@
-
 import { useEffect, useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import '../styles/ProductDetails.css';
-
 const API_URL = 'http://localhost:3000/api/products';
 const CART_API_URL = 'http://localhost:3000/api/cart';
-
 const getSavedReviews = (productId) => {
   try {
     const storedReviews = localStorage.getItem(
@@ -16,42 +13,29 @@ const getSavedReviews = (productId) => {
     return [];
   }
 };
-
 function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-
   const [product, setProduct] = useState(null);
   const [allProducts, setAllProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-
   const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState('');
   const [addingToCart, setAddingToCart] = useState(false);
-
-  // Review states
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [reviewName, setReviewName] = useState('');
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewTitle, setReviewTitle] = useState('');
   const [reviewComment, setReviewComment] = useState('');
-
   const [savedReviews, setSavedReviews] = useState([]);
-
-  // ==========================================
-  // FETCH PRODUCT FROM MONGODB
-  // ==========================================
-
   useEffect(() => {
     const controller = new AbortController();
-
     const fetchProduct = async () => {
       try {
         setLoading(true);
         setError('');
         setProduct(null);
-
         const [productResponse, productsResponse] = await Promise.all([
           fetch(`${API_URL}/${id}`, {
             signal: controller.signal,
@@ -60,30 +44,24 @@ function ProductDetails() {
             signal: controller.signal,
           }),
         ]);
-
         const productData = await productResponse.json();
         const productsData = await productsResponse.json();
-
         if (!productResponse.ok) {
           throw new Error(
             productData.message || 'Unable to retrieve this product.'
           );
         }
-
         if (!productsResponse.ok) {
           throw new Error(
             productsData.message || 'Unable to retrieve similar products.'
           );
         }
-
         setProduct(productData.product);
-
         setAllProducts(
           Array.isArray(productsData.products)
             ? productsData.products
             : []
         );
-
         setSavedReviews(getSavedReviews(id));
         setQuantity(1);
         setMessage('');
@@ -98,16 +76,10 @@ function ProductDetails() {
         }
       }
     };
-
     fetchProduct();
 
     return () => controller.abort();
   }, [id]);
-
-  // ==========================================
-  // LOADING AND ERROR STATES
-  // ==========================================
-
   if (loading) {
     return (
       <div className="detail-not-found">
@@ -116,7 +88,6 @@ function ProductDetails() {
       </div>
     );
   }
-
   if (error || !product) {
     return (
       <div className="detail-not-found">
@@ -126,26 +97,16 @@ function ProductDetails() {
       </div>
     );
   }
-
-  // ==========================================
-  // PRODUCT INFORMATION
-  // ==========================================
-
   const categoryName = product.category?.name || 'General';
-
   const price = Number(product.price) || 0;
   const stock = Number(product.stock) || 0;
-
   const rating = Number(product.rating) || 0;
   const reviewCount = Number(product.reviews) || 0;
-
   const oldPrice = Number(product.oldPrice) || 0;
-
   const discount =
     oldPrice > price && oldPrice > 0
       ? Math.round(((oldPrice - price) / oldPrice) * 100)
       : 0;
-
   const similarProducts = allProducts
     .filter(
       (item) =>
@@ -153,35 +114,25 @@ function ProductDetails() {
         item._id !== product._id
     )
     .slice(0, 4);
-
-  // ==========================================
-  // ADD TO CART - BACKEND API
-  // ==========================================
-
   const handleAddToCart = async () => {
     if (stock <= 0) {
       setMessage('Sorry, this product is out of stock.');
       return false;
     }
-
     if (quantity < 1 || quantity > stock) {
       setMessage('Requested quantity exceeds available stock.');
       return false;
     }
-
     const token =
       localStorage.getItem('rapidshop_token') ||
       sessionStorage.getItem('rapidshop_token');
-
     if (!token) {
       setMessage('Please login before adding products to your cart.');
       return false;
     }
-
     try {
       setAddingToCart(true);
       setMessage('');
-
       const response = await fetch(`${CART_API_URL}/add`, {
         method: 'POST',
         headers: {
@@ -193,31 +144,21 @@ function ProductDetails() {
           quantity: quantity,
         }),
       });
-
       const data = await response.json();
-
       if (!response.ok) {
         throw new Error(
           data.message || 'Unable to add product to cart.'
         );
       }
-
       setMessage('Product added to cart successfully!');
       return true;
-
     } catch (err) {
       setMessage(err.message || 'Something went wrong.');
       return false;
-
     } finally {
       setAddingToCart(false);
     }
   };
-
-  // ==========================================
-  // BUY NOW
-  // ==========================================
-
   const handleBuyNow = async () => {
     const addedSuccessfully = await handleAddToCart();
 
@@ -225,14 +166,8 @@ function ProductDetails() {
       navigate('/cart');
     }
   };
-
-  // ==========================================
-  // SUBMIT CUSTOMER REVIEW
-  // ==========================================
-
   const handleReviewSubmit = (event) => {
     event.preventDefault();
-
     const newReview = {
       name: reviewName.trim(),
       title: reviewTitle.trim(),
@@ -240,7 +175,6 @@ function ProductDetails() {
       comment: reviewComment.trim(),
       date: new Date().toLocaleDateString('en-IN'),
     };
-
     if (
       !newReview.name ||
       !newReview.title ||
@@ -248,29 +182,19 @@ function ProductDetails() {
     ) {
       return;
     }
-
     const updatedReviews = [newReview, ...savedReviews];
-
     localStorage.setItem(
       `rapidshop_reviews_${product._id}`,
       JSON.stringify(updatedReviews)
     );
-
     setSavedReviews(updatedReviews);
-
     setReviewName('');
     setReviewTitle('');
     setReviewComment('');
     setReviewRating(5);
     setShowReviewForm(false);
-
     setMessage('Your review has been submitted successfully!');
   };
-
-  // ==========================================
-  // SAMPLE CUSTOMER REVIEWS
-  // ==========================================
-
   const sampleReviews = [
     {
       name: 'Arun Kumar',
@@ -294,17 +218,9 @@ function ProductDetails() {
         'Very happy with this purchase. Good value for money. Would definitely recommend it.',
     },
   ];
-
   const allReviews = [...savedReviews, ...sampleReviews];
-
-  // ==========================================
-  // PAGE DESIGN
-  // ==========================================
-
   return (
     <div className="product-detail-page">
-
-      {/* BREADCRUMB */}
 
       <div className="detail-breadcrumb">
         <Link to="/">Home</Link>
@@ -313,8 +229,6 @@ function ProductDetails() {
         <span>/</span>
         <span>{product.name}</span>
       </div>
-
-      {/* PRODUCT INFORMATION */}
 
       <section className="detail-container">
 
@@ -389,8 +303,6 @@ function ProductDetails() {
 
           <div className="detail-divider"></div>
 
-          {/* QUANTITY SELECTOR */}
-
           <div className="detail-quantity">
             <span>Quantity</span>
 
@@ -422,8 +334,6 @@ function ProductDetails() {
 
             </div>
           </div>
-
-          {/* PRODUCT ACTIONS */}
 
           <div className="detail-actions">
 
@@ -457,8 +367,6 @@ function ProductDetails() {
             </p>
           )}
 
-          {/* DELIVERY INFORMATION */}
-
           <div className="detail-delivery">
 
             <div>
@@ -490,8 +398,6 @@ function ProductDetails() {
         </div>
 
       </section>
-
-      {/* SIMILAR PRODUCTS */}
 
       <section className="similar-products">
 
@@ -588,8 +494,6 @@ function ProductDetails() {
 
       </section>
 
-      {/* CUSTOMER REVIEWS */}
-
       <section className="customer-reviews">
 
         <div className="reviews-heading">
@@ -614,8 +518,6 @@ function ProductDetails() {
           </button>
 
         </div>
-
-        {/* REVIEW SUMMARY */}
 
         <div className="reviews-summary">
 
@@ -660,8 +562,6 @@ function ProductDetails() {
           </div>
 
         </div>
-
-        {/* WRITE REVIEW FORM */}
 
         {showReviewForm && (
 
@@ -738,8 +638,6 @@ function ProductDetails() {
 
         )}
 
-        {/* DISPLAY CUSTOMER REVIEWS */}
-
         <div className="review-list">
 
           {allReviews.map((review, index) => (
@@ -789,5 +687,4 @@ function ProductDetails() {
     </div>
   );
 }
-
 export default ProductDetails;
