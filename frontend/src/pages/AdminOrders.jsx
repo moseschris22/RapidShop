@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import '../styles/AdminOrders.css';
-const API_URL = 'http://localhost:3000/api/orders/admin/all';
-const STATUS_API = 'http://localhost:3000/api/orders/admin';
+import { API_BASE_URL } from '../services/api';
+const API_URL = `${API_BASE_URL}/orders/admin/all`;
+const STATUS_API = `${API_BASE_URL}/orders/admin`;
 const STATUSES = [
   'PLACED',
   'PROCESSING',
@@ -25,27 +26,36 @@ function AdminOrders() {
     if (!token) {
       throw new Error('Please login with your admin account.');
     }
+
     return {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
     };
   };
+
   const fetchOrders = async () => {
     const response = await fetch(API_URL, {
       headers: getHeaders(),
     });
+
     const data = await response.json();
+
     if (!response.ok) {
       throw new Error(data.message || 'Unable to retrieve orders.');
     }
+
     const fetchedOrders = data.orders || [];
     setOrders(fetchedOrders);
+
     const initialStatuses = {};
+
     fetchedOrders.forEach((order) => {
       initialStatuses[order._id] = order.orderStatus || 'PLACED';
     });
+
     setStatusChanges(initialStatuses);
   };
+
   useEffect(() => {
     const loadOrders = async () => {
       try {
@@ -56,20 +66,25 @@ function AdminOrders() {
         setLoading(false);
       }
     };
+
     loadOrders();
   }, []);
+
   const handleStatusChange = (orderId, status) => {
     setStatusChanges((previous) => ({
       ...previous,
       [orderId]: status,
     }));
   };
+
   const updateStatus = async (orderId) => {
     const newStatus = statusChanges[orderId];
+
     try {
       setError('');
       setMessage('');
       setUpdatingId(orderId);
+
       const response = await fetch(
         `${STATUS_API}/${orderId}/status`,
         {
@@ -80,20 +95,26 @@ function AdminOrders() {
           }),
         }
       );
+
       const data = await response.json();
+
       if (!response.ok) {
         throw new Error(data.message || 'Unable to update order status.');
       }
+
+      const updatedStatus = data.order?.orderStatus || newStatus;
+
       setOrders((previous) =>
         previous.map((order) =>
           order._id === orderId
             ? {
                 ...order,
-                orderStatus: data.order?.orderStatus || newStatus,
+                orderStatus: updatedStatus,
               }
             : order
         )
       );
+
       setMessage('Order status updated successfully!');
     } catch (err) {
       setError(err.message || 'Unable to update order status.');
@@ -101,10 +122,13 @@ function AdminOrders() {
       setUpdatingId(null);
     }
   };
+
   const formatPrice = (price) =>
     `₹${Number(price || 0).toLocaleString('en-IN')}`;
+
   const formatDate = (date) => {
     if (!date) return 'N/A';
+
     return new Date(date).toLocaleString('en-IN', {
       day: 'numeric',
       month: 'short',
@@ -113,17 +137,22 @@ function AdminOrders() {
       minute: '2-digit',
     });
   };
+
   const formatStatus = (status) =>
     String(status || 'PLACED').replaceAll('_', ' ');
+
   const formatPaymentMethod = (method) => {
     if (!method) return 'N/A';
+
     const paymentMethods = {
       CASH_ON_DELIVERY: 'Cash on Delivery',
       COD: 'Cash on Delivery',
       ONLINE: 'Online Payment',
     };
+
     return paymentMethods[method.toUpperCase()] || method.replaceAll('_', ' ');
   };
+
   if (loading) {
     return (
       <div className="admin-orders-message">
@@ -131,6 +160,7 @@ function AdminOrders() {
       </div>
     );
   }
+
   return (
     <div className="admin-orders-page">
 
@@ -269,7 +299,7 @@ function AdminOrders() {
           </div>
         )}
       </section>
-      
+
       {selectedOrder && (
         <div
           className="admin-order-modal-overlay"

@@ -10,25 +10,26 @@ const {
 const protect = require('../middleware/authMiddleware');
 const authorizeRole = require('../middleware/roleMiddleware');
 const upload = require('../middleware/upload');
-console.log('PRODUCT ROUTES LOADED');
 router.post(
     '/',
-    (req, res, next) => {
-        console.log('POST PRODUCT ROUTE REACHED');
-        next();
-    },
     protect,
     authorizeRole('admin'),
-    upload.single('image'),
+    upload.array('images', 5),
     createProduct
 );
-router.get('/', getAllProducts);
-router.get('/:id', getProductById);
+router.get(
+    '/',
+    getAllProducts
+);
+router.get(
+    '/:id',
+    getProductById
+);
 router.put(
     '/:id',
     protect,
     authorizeRole('admin'),
-    upload.single('image'),
+    upload.array('images', 5),
     updateProduct
 );
 router.delete(

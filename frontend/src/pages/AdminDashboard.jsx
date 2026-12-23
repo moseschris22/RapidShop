@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import '../styles/AdminDashboard.css';
-const PRODUCTS_API = 'http://localhost:3000/api/products';
-const ORDERS_API = 'http://localhost:3000/api/orders/admin/all';
+import { API_BASE_URL } from '../services/api';
+const PRODUCTS_API = `${API_BASE_URL}/products`;
+const ORDERS_API = `${API_BASE_URL}/orders/admin/all`;
 function AdminDashboard() {
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
@@ -17,30 +18,37 @@ function AdminDashboard() {
         if (!token) {
           throw new Error('Please login with your admin account.');
         }
+
         const headers = {
           Authorization: `Bearer ${token}`,
         };
+
         const [productsResponse, ordersResponse] = await Promise.all([
           fetch(PRODUCTS_API, { headers }),
           fetch(ORDERS_API, { headers }),
         ]);
+
         const productsData = await productsResponse.json();
         const ordersData = await ordersResponse.json();
+
         if (!productsResponse.ok) {
           throw new Error(
             productsData.message || 'Unable to retrieve products.'
           );
         }
+
         if (!ordersResponse.ok) {
           throw new Error(
             ordersData.message || 'Unable to retrieve orders.'
           );
         }
+
         setProducts(
           Array.isArray(productsData)
             ? productsData
             : productsData.products || []
         );
+
         setOrders(
           Array.isArray(ordersData)
             ? ordersData
@@ -52,33 +60,41 @@ function AdminDashboard() {
         setLoading(false);
       }
     };
+
     fetchDashboardData();
   }, []);
+
   const getStatus = (order) =>
     String(order.orderStatus || order.status || 'Placed').toUpperCase();
 
   const pendingOrders = orders.filter((order) =>
     ['PLACED', 'PENDING', 'PROCESSING'].includes(getStatus(order))
   ).length;
+
   const deliveredOrders = orders.filter(
     (order) => getStatus(order) === 'DELIVERED'
   ).length;
+
   const recentOrders = [...orders]
     .sort(
       (a, b) =>
         new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
     )
     .slice(0, 5);
+
   const formatDate = (date) => {
     if (!date) return 'N/A';
+
     return new Date(date).toLocaleDateString('en-IN', {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
     });
   };
+
   const formatPrice = (price) =>
     `₹${Number(price || 0).toLocaleString('en-IN')}`;
+
   if (loading) {
     return (
       <div className="admin-dashboard-message">
@@ -86,6 +102,7 @@ function AdminDashboard() {
       </div>
     );
   }
+
   if (error) {
     return (
       <div className="admin-dashboard-message admin-error">
@@ -94,6 +111,7 @@ function AdminDashboard() {
       </div>
     );
   }
+
   return (
     <div className="admin-dashboard">
       <div className="admin-dashboard-header">

@@ -2,6 +2,7 @@
   "info": {
     "_postman_id": "3ee29cce-564e-4fcd-a31b-d6203e6d12b1",
     "name": "E-Commerce Application API",
+    "description": "E-Commerce Application API\n\nThis collection contains REST API endpoints for the E-Commerce Application.\n\n## Technology Stack\n\n- Node.js\n    \n- Express.js\n    \n- MongoDB\n    \n- Mongoose\n    \n- JWT Authentication\n    \n\n## API Modules\n\n1. Authentication – Customer registration and login.\n    \n2. Categories – Category management.\n    \n3. Products – Product management and browsing.\n    \n4. Cart – Add, view, update and remove cart items.\n    \n5. Orders – Checkout and order management.\n    \n6. Admin – Dashboard and order management.\n    \n\n## Base URL\n\n`{{baseUrl}}`\n\n## Authentication\n\nProtected endpoints require a JWT token in the Authorization header:\n\n`Bearer YOUR_TOKEN`\n\n## Testing\n\nAPI requests are tested using Postman.\n\n**Note:** Some endpoints require customer or admin authorization.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "60838040",
     "_collection_link": "https://go.postman.co/collection/60838040-3ee29cce-564e-4fcd-a31b-d6203e6d12b1?source=collection_link"
@@ -18,7 +19,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_14am}}",
+                  "value": "{{adminToken}}",
                   "type": "string"
                 }
               ]
@@ -26,13 +27,26 @@
             "method": "POST",
             "header": [],
             "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Home Appliance\",\r\n    \"description\": \"All Home Appliances are available\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "footwear",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Shoes and footwear collection",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/MOSES WORK/Desktop/images22.jpg"
+                  ]
                 }
-              }
+              ]
             },
             "url": {
               "raw": "{{baseUrl}}/api/categories",
@@ -80,14 +94,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/categories/6b1d78144ec1be05266e7d3b",
+              "raw": "{{baseUrl}}/api/categories/{{categoryId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
                 "categories",
-                "6b1d78144ec1be05266e7d3b"
+                "{{categoryId}}"
               ]
             }
           },
@@ -101,7 +115,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_14am}}",
+                  "value": "{{adminToken}}",
                   "type": "string"
                 }
               ]
@@ -109,23 +123,36 @@
             "method": "PUT",
             "header": [],
             "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Furnitures\",\r\n    \"description\": \"Updating Category description and details\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "men's footwear",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Updated footwear collection",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/MOSES WORK/Desktop/images22.jpg"
+                  ]
                 }
-              }
+              ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/categories/6b1fe115cc304fc3fd5a03bf",
+              "raw": "{{baseUrl}}/api/categories/{{categoryId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
                 "categories",
-                "6b1fe115cc304fc3fd5a03bf"
+                "{{categoryId}}"
               ]
             }
           },
@@ -139,7 +166,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_14am}}",
+                  "value": "{{adminToken}}",
                   "type": "string"
                 }
               ]
@@ -156,14 +183,14 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/categories/6b2035119317422d02134157",
+              "raw": "{{baseUrl}}/api/categories/{{categoryId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
                 "categories",
-                "6b2035119317422d02134157"
+                "{{categoryId}}"
               ]
             }
           },
@@ -204,6 +231,22 @@
         },
         {
           "name": "Customer Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "if (pm.response.code === 200 && response.token) {",
+                  "    pm.environment.set(\"customerToken\", response.token);",
+                  "    console.log(\"Customer JWT saved successfully!\");",
+                  "}"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [],
@@ -229,6 +272,224 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "Admin Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "if (pm.response.code === 200 && response.token) {",
+                  "    pm.environment.set(\"adminToken\", response.token);",
+                  "    console.log(\"Admin JWT saved successfully!\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"john123@gmail.com\",\r\n    \"password\": \"John@12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Saved Addresses",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/addresses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "addresses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Saved Addresses",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fullName\": \"John Smith\",\r\n    \"phone\": \"9876543210\",\r\n    \"addressLine\": \"123 Main Street\",\r\n    \"city\": \"Chennai\",\r\n    \"state\": \"Tamil Nadu\",\r\n    \"postalCode\": \"600001\",\r\n    \"country\": \"India\",\r\n    \"isDefault\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/addresses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "addresses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Saved Address",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"city\": \"Coimbatore\",\r\n    \"postalCode\": \"641001\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/addresses/{{addressId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "addresses",
+                "{{addressId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Saved Address",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"city\": \"Coimbatore\",\r\n    \"postalCode\": \"641001\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/addresses/{{addressId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "addresses",
+                "{{addressId}}"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -236,14 +497,14 @@
       "name": "Orders",
       "item": [
         {
-          "name": "Add Request",
+          "name": "Checkout",
           "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_17yn}}",
+                  "value": "{{customerToken}}",
                   "type": "string"
                 }
               ]
@@ -281,7 +542,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_17yn}}",
+                  "value": "{{customerToken}}",
                   "type": "string"
                 }
               ]
@@ -310,7 +571,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_14am}}",
+                  "value": "{{adminToken}}",
                   "type": "string"
                 }
               ]
@@ -340,7 +601,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_14am}}",
+                  "value": "{{adminToken}}",
                   "type": "string"
                 }
               ]
@@ -349,7 +610,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"orderStatus\": \"DELIVERED\"\r\n}",
+              "raw": "{\r\n    \"orderStatus\": \"PROCESSING\",\r\n    \"note\": \"Order is being prepared for shipment\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -357,7 +618,7 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/orders/admin/6b1da1603ddcc35e29c06b10/status",
+              "raw": "{{baseUrl}}/api/orders/admin/{{orderId}}/status",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -365,7 +626,7 @@
                 "api",
                 "orders",
                 "admin",
-                "6b1da1603ddcc35e29c06b10",
+                "{{orderId}}",
                 "status"
               ]
             }
@@ -385,7 +646,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_14am}}",
+                  "value": "{{adminToken}}",
                   "type": "string"
                 }
               ]
@@ -393,13 +654,46 @@
             "method": "POST",
             "header": [],
             "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Box\",\r\n    \"description\": \"Used to store thing\",\r\n    \"price\": 60,\r\n    \"image\": \"Product image link\",\r\n    \"category\": \"6b1fe115cc304fc3fd5a03bf\",\r\n    \"stock\": 100\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Nike Running Shoes",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Comfortable running shoes for everyday use",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "2500",
+                  "type": "text"
+                },
+                {
+                  "key": "category",
+                  "value": "YOUR_CATEGORY_ID",
+                  "type": "text"
+                },
+                {
+                  "key": "stock",
+                  "value": "30",
+                  "type": "text"
+                },
+                {
+                  "key": "images",
+                  "type": "file",
+                  "description": "upload image",
+                  "src": []
+                },
+                {
+                  "key": "images",
+                  "type": "file",
+                  "description": "upload image",
+                  "src": []
                 }
-              }
+              ]
             },
             "url": {
               "raw": "{{baseUrl}}/api/products",
@@ -438,14 +732,14 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/products/6b1d78634ec1be05266e7d3d",
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
                 "products",
-                "6b1d78634ec1be05266e7d3d"
+                "{{productId}}"
               ]
             }
           },
@@ -459,7 +753,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_14am}}",
+                  "value": "{{adminToken}}",
                   "type": "string"
                 }
               ]
@@ -467,23 +761,55 @@
             "method": "PUT",
             "header": [],
             "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Lenovo Gaming Laptop\",\r\n    \"description\": \"Updating product description\",\r\n    \"price\": 85000,\r\n    \"stock\": 25\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Nike Air Max Shoes",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Updated comfortable running shoes",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "3000",
+                  "type": "text"
+                },
+                {
+                  "key": "category",
+                  "value": "CATEGORY_ID",
+                  "type": "text"
+                },
+                {
+                  "key": "stock",
+                  "value": "23",
+                  "type": "text"
+                },
+                {
+                  "key": "existingImages",
+                  "value": "[\"IMAGE_URL_1\"]",
+                  "type": "text"
+                },
+                {
+                  "key": "images",
+                  "type": "file",
+                  "description": "add new image",
+                  "src": []
                 }
-              }
+              ]
             },
             "url": {
-              "raw": "{{baseUrl}}/api/products/6b1d78634ec1be05266e7d3d",
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
                 "products",
-                "6b1d78634ec1be05266e7d3d"
+                "{{productId}}"
               ]
             }
           },
@@ -497,7 +823,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_14am}}",
+                  "value": "{{adminToken}}",
                   "type": "string"
                 }
               ]
@@ -505,14 +831,14 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/products/6b1d78ea4ec1be05266e7d40",
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
                 "products",
-                "6b1d78ea4ec1be05266e7d40"
+                "{{productId}}"
               ]
             }
           },
@@ -571,7 +897,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_17yn}}",
+                  "value": "{{customerToken}}",
                   "type": "string"
                 }
               ]
@@ -609,7 +935,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_17yn}}",
+                  "value": "{{customerToken}}",
                   "type": "string"
                 }
               ]
@@ -637,7 +963,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_17yn}}",
+                  "value": "{{customerToken}}",
                   "type": "string"
                 }
               ]
@@ -675,7 +1001,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_17yn}}",
+                  "value": "{{customerToken}}",
                   "type": "string"
                 }
               ]
@@ -700,6 +1026,523 @@
                 "api",
                 "cart",
                 "remove"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "admin",
+      "item": [
+        {
+          "name": "Get Sales Summary",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/reports/sales-summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "reports",
+                "sales-summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Low Stock Products",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/reports/low-stock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "reports",
+                "low-stock"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update order Status",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/ORDER_ID/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "ORDER_ID",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Check Razorpay Configuration",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/config-check",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "config-check"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Razorpay Payment Details",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/payment-details/{{paymentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "payment-details",
+                "{{paymentId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Razorpay Order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"shippingAddress\": {\r\n        \"fullName\": \"Test Customer\",\r\n        \"phone\": \"9876543210\",\r\n        \"addressLine\": \"123 Main Road\",\r\n        \"city\": \"Chennai\",\r\n        \"state\": \"Tamil Nadu\",\r\n        \"postalCode\": \"600001\",\r\n        \"country\": \"India\"\r\n    },\r\n    \"productIds\": [\r\n        \"YOUR_PRODUCT_ID\"\r\n    ],\r\n    \"couponCode\": \"SAVE20\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retry Razorpay Payment",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/retry/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "retry",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Razorpay Payment",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"razorpay_order_id\": \"YOUR_RAZORPAY_ORDER_ID\",\r\n    \"razorpay_payment_id\": \"YOUR_RAZORPAY_PAYMENT_ID\",\r\n    \"razorpay_signature\": \"YOUR_RAZORPAY_SIGNATURE\",\r\n    \"orderId\": \"YOUR_MONGODB_ORDER_ID\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/verify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "verify"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Record Payment Failure",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"orderId\": \"YOUR_MONGODB_ORDER_ID\",\r\n    \"razorpay_payment_id\": \"pay_xxxxxxxxxxxxxx\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/failure",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "failure"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Coupons",
+      "item": [
+        {
+          "name": "Create Coupon",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"code\": \"SAVE20\",\r\n    \"discountType\": \"PERCENTAGE\",\r\n    \"discountValue\": 20,\r\n    \"minOrderValue\": 500,\r\n    \"maxDiscount\": 200,\r\n    \"startDate\": \"2026-12-22T00:00:00.000Z\",\r\n    \"expiryDate\": \"2027-12-31T23:59:59.000Z\",\r\n    \"usageLimit\": 100\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/coupons/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "coupons",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Coupons",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/coupons/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "coupons",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validate Coupon",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"code\": \"SAVE20\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/coupons/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "coupons",
+                "validate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Wishlist",
+      "item": [
+        {
+          "name": "Add Product To WishList",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"productId\": \"YOUR_PRODUCT_ID\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/wishlist/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "wishlist",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get My WishList",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/wishlist/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "wishlist",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Product from Wishlist",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/wishlist/remove/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "wishlist",
+                "remove",
+                "{{productId}}"
               ]
             }
           },

@@ -1,4 +1,3 @@
-
 .order-history-page {
   min-height: 80vh;
   padding: 40px 6%;
@@ -176,4 +175,49 @@
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+.order-retry-payment-btn {
+  padding: 10px 20px;
+  background: #650D25;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.order-retry-payment-btn:hover {
+  background: #8A2541;
+  transform: translateY(-2px);
+}
+
+.order-retry-payment-btn:disabled {
+  background: #B99AA4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.order-payment-failed {
+  color: #B42318;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.order-track-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #8A2541;
+  color: #FFFFFF;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.order-track-btn:hover {
+  background: #650D25;
 }

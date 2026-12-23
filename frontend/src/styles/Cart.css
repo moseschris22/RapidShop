@@ -472,3 +472,157 @@
 .cart-checkout-btn:disabled:hover {
   transform: none;
 }
+.cart-coupon-section {
+  margin: 22px 0;
+  padding: 18px;
+  background: #F8EDEF;
+  border-radius: 10px;
+}
+
+.cart-coupon-section h3 {
+  margin: 0 0 12px;
+  color: #351A25;
+  font-size: 16px;
+}
+
+.cart-coupon-input {
+  display: flex;
+  gap: 8px;
+}
+
+.cart-coupon-input input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px;
+  border: 1px solid #D8B9C2;
+  border-radius: 6px;
+  outline: none;
+  color: #351A25;
+  background: #fff;
+  font-size: 13px;
+}
+
+.cart-coupon-input input:focus {
+  border-color: #8A2541;
+}
+
+.cart-coupon-input button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #650D25;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cart-coupon-input button:hover:not(:disabled) {
+  background: #8A2541;
+}
+
+.cart-coupon-input button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cart-remove-coupon {
+  margin-top: 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #8A2541;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cart-coupon-message {
+  margin: 10px 0 0;
+  color: #650D25;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.cart-coupon-section {
+  margin: 22px 0;
+  padding: 18px;
+  background: #F8EDEF;
+  border-radius: 10px;
+}
+
+.cart-coupon-section h3 {
+  margin: 0 0 12px;
+  color: #351A25;
+  font-size: 16px;
+}
+
+.cart-coupon-input {
+  display: flex;
+  gap: 8px;
+}
+
+.cart-coupon-input input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px;
+  border: 1px solid #D8B9C2;
+  border-radius: 6px;
+  outline: none;
+  color: #351A25;
+  background: #fff;
+  font-size: 13px;
+}
+
+.cart-coupon-input input:focus {
+  border-color: #8A2541;
+}
+
+.cart-coupon-input button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #650D25;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cart-coupon-input button:hover:not(:disabled) {
+  background: #8A2541;
+}
+
+.cart-coupon-input button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cart-remove-coupon {
+  margin-top: 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #8A2541;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cart-coupon-message {
+  margin: 10px 0 0;
+  color: #650D25;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cart-discount-row {
+  color: #16803C;
+}
+
+.cart-discount-row strong {
+  color: #16803C;
+  font-weight: 700;
+}
+
+.cart-summary-total strong {
+  color: #650D25;
+  font-size: 22px;
+}

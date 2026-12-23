@@ -16,7 +16,7 @@
 }
 
 .admin-sidebar-brand {
-  padding: 0 12px 30px;
+  padding: 0 12px 25px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
@@ -33,11 +33,27 @@
   letter-spacing: 2px;
 }
 
+.admin-sidebar-footer {
+  margin-top: 18px;
+  padding: 0 12px;
+  border-top: none;
+}
+
+.admin-back-link {
+  color: #F8EDEF;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.admin-back-link:hover {
+  color: #E5C4CD;
+}
+
 .admin-sidebar-nav {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  margin-top: 28px;
+  margin-top: 22px;
 }
 
 .admin-nav-link {
@@ -71,22 +87,6 @@
 .admin-nav-disabled small {
   margin-left: auto;
   font-size: 9px;
-  color: #E5C4CD;
-}
-
-.admin-sidebar-footer {
-  margin-top: auto;
-  padding: 20px 12px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.admin-back-link {
-  color: #F8EDEF;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.admin-back-link:hover {
   color: #E5C4CD;
 }
 
@@ -128,7 +128,7 @@
 
   .admin-sidebar-footer {
     margin-top: 15px;
-    padding-top: 12px;
+    padding: 0 12px;
   }
 
   .admin-main-content {

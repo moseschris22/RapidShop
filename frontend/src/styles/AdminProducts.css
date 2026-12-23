@@ -232,3 +232,89 @@
     font-size: 23px;
   }
 }
+
+.admin-image-preview-section {
+  margin-top: 16px;
+}
+
+.admin-image-preview-section p {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.admin-image-preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-image-preview {
+  position: relative;
+  width: 90px;
+  height: 90px;
+}
+
+.admin-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.admin-image-preview button {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: #b42318;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.admin-form-field small {
+  display: block;
+  margin-top: 8px;
+  color: #777;
+  font-size: 12px;
+}
+
+.admin-stock-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.admin-stock-info strong {
+  color: #351A25;
+  font-size: 15px;
+}
+
+.admin-stock-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-stock-badge.in-stock {
+  background: #E2F3E8;
+  color: #247344;
+}
+
+.admin-stock-badge.low-stock {
+  background: #FFF1D6;
+  color: #946200;
+}
+
+.admin-stock-badge.out-of-stock {
+  background: #FBE4E4;
+  color: #B42318;
+}

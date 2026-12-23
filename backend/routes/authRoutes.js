@@ -3,10 +3,13 @@ const router = express.Router();
 const {
     registerUser,
     loginUser,
-    updateProfile
+    updateProfile,
+    getSavedAddresses,
+    addSavedAddress,
+    updateSavedAddress,
+    deleteSavedAddress
 } = require('../controllers/authController');
 const protect = require('../middleware/authMiddleware');
-const authorizeRole = require('../middleware/roleMiddleware');
 router.post('/register', registerUser);
 router.post('/login', loginUser);
 router.get('/profile', protect, (req, res) => {
@@ -23,24 +26,8 @@ router.get('/profile', protect, (req, res) => {
     });
 });
 router.put('/profile', protect, updateProfile);
-router.get(
-    '/customer-test',
-    protect,
-    authorizeRole('customer'),
-    (req, res) => {
-        res.json({
-            message: 'Welcome Customer!'
-        });
-    }
-);
-router.get(
-    '/admin-test',
-    protect,
-    authorizeRole('admin'),
-    (req, res) => {
-        res.json({
-            message: 'Welcome Admin!'
-        });
-    }
-);
+router.get('/addresses', protect, getSavedAddresses);
+router.post('/addresses', protect, addSavedAddress);
+router.put('/addresses/:addressId', protect, updateSavedAddress);
+router.delete('/addresses/:addressId', protect, deleteSavedAddress);
 module.exports = router;

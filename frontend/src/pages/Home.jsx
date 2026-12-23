@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { API_BASE_URL } from '../services/api';
 import '../styles/Home.css';
 function Home() {
   const [categories, setCategories] = useState([]);
@@ -10,6 +11,88 @@ function Home() {
   const [productError, setProductError] = useState('');
   const categoryScrollRef = useRef(null);
   const productScrollRef = useRef(null);
+  const [activeHero, setActiveHero] = useState(0);
+  const heroSlides = [
+    {
+      tag: 'THE BIG SHOPPING EXPERIENCE',
+      title: 'Everything you love.',
+      highlight: 'All in one place.',
+      description:
+        "Discover amazing products, exciting offers and everyday essentials at prices you'll love.",
+      primary: 'Shop Now',
+      secondary: 'Explore Products',
+      offerLabel: 'EXCITING DEALS',
+      offerTop: 'Shop More.',
+      offerBottom: 'Save More.',
+      image:
+        'https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1000&q=85',
+      imageAlt: 'Shopping bags and online shopping offers',
+      link: '/products'
+    },
+    {
+      tag: 'UPGRADE YOUR EVERYDAY',
+      title: 'Technology that',
+      highlight: 'moves with you.',
+      description:
+        'Discover smart gadgets, useful electronics and everyday tech essentials in one place.',
+      primary: 'Shop Electronics',
+      secondary: 'View Collection',
+      offerLabel: 'SMART CHOICES',
+      offerTop: 'Latest Tech.',
+      offerBottom: 'Great Value.',
+      image:
+        'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=85',
+      imageAlt: 'Modern electronics and gadgets',
+      link: '/products?category=Electronics'
+    },
+    {
+      tag: 'FIND YOUR EVERYDAY STYLE',
+      title: 'Fresh looks.',
+      highlight: 'Feel-good prices.',
+      description:
+        'Explore fashion, accessories and new favourites made to fit your personal style.',
+      primary: 'Shop Fashion',
+      secondary: 'Discover Styles',
+      offerLabel: 'STYLE REFRESH',
+      offerTop: 'New Season.',
+      offerBottom: 'New You.',
+      image:
+        'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85',
+      imageAlt: 'Fashion shopping and clothing collection',
+      link: '/products?category=Fashion'
+    },
+    {
+      tag: 'LITTLE THINGS. BIG DIFFERENCE.',
+      title: 'Make life',
+      highlight: 'a little easier.',
+      description:
+        'Find practical home essentials and thoughtful everyday picks for every corner of life.',
+      primary: 'Shop Essentials',
+      secondary: 'Browse Products',
+      offerLabel: 'EVERYDAY FINDS',
+      offerTop: 'Useful Picks.',
+      offerBottom: 'Lovely Prices.',
+      image:
+        'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85',
+      imageAlt: 'Beautiful home and living essentials',
+      link: '/products?category=Home%20%26%20Living'
+    }
+  ];
+  const nextHero = () => {
+    setActiveHero((current) => (current + 1) % heroSlides.length);
+  };
+  const previousHero = () => {
+    setActiveHero(
+      (current) => (current - 1 + heroSlides.length) % heroSlides.length
+    );
+  };
+  useEffect(() => {
+    const heroTimer = setInterval(() => {
+      setActiveHero((current) => (current + 1) % heroSlides.length);
+    }, 5000);
+
+    return () => clearInterval(heroTimer);
+  }, [heroSlides.length]);
   const scrollCategories = (direction) => {
     if (categoryScrollRef.current) {
       categoryScrollRef.current.scrollBy({
@@ -30,7 +113,7 @@ function Home() {
     const fetchCategories = async () => {
       try {
         const response = await fetch(
-          'http://localhost:3000/api/categories'
+          `${API_BASE_URL}/categories`
         );
 
         if (!response.ok) {
@@ -50,14 +133,13 @@ function Home() {
         setCategoryLoading(false);
       }
     };
-
     fetchCategories();
   }, []);
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         const response = await fetch(
-          'http://localhost:3000/api/products'
+          `${API_BASE_URL}/products`
         );
         if (!response.ok) {
           throw new Error('Failed to fetch products');
@@ -79,32 +161,43 @@ function Home() {
   }, []);
   return (
     <div className="market-home">
-      <section className="market-hero">
+      <section
+        className={`market-hero market-hero-slide-${activeHero}`}
+        aria-roledescription="carousel"
+        aria-label="Featured shopping offers"
+      >
 
-        <div className="market-hero-content">
+        <div
+          className="market-hero-content"
+          key={`hero-content-${activeHero}`}
+        >
 
           <span className="market-hero-tag">
-            THE BIG SHOPPING EXPERIENCE
+            {heroSlides[activeHero].tag}
           </span>
 
           <h1>
-            Everything you love.
-            <span> All in one place.</span>
+            {heroSlides[activeHero].title}
+            <span> {heroSlides[activeHero].highlight}</span>
           </h1>
 
-          <p>
-            Discover amazing products, exciting offers and everyday
-            essentials at prices you'll love.
-          </p>
+          <p>{heroSlides[activeHero].description}</p>
 
           <div className="market-hero-buttons">
 
-            <Link to="/products" className="market-primary-btn">
-              Shop Now <span>→</span>
+            <Link
+              to={heroSlides[activeHero].link}
+              className="market-primary-btn"
+            >
+              {heroSlides[activeHero].primary}
+              <span>→</span>
             </Link>
 
-            <Link to="/products" className="market-outline-btn">
-              Explore Products
+            <Link
+              to="/products"
+              className="market-outline-btn"
+            >
+              {heroSlides[activeHero].secondary}
             </Link>
 
           </div>
@@ -117,19 +210,67 @@ function Home() {
 
         </div>
 
-        <div className="market-hero-image">
+        <div
+          className="market-hero-image"
+          key={`hero-image-${activeHero}`}
+        >
 
           <img
-            src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1000&q=85"
-            alt="Online shopping offers"
+            src={heroSlides[activeHero].image}
+            alt={heroSlides[activeHero].imageAlt}
           />
 
           <div className="market-offer-card">
-            <small>EXCITING DEALS</small>
-            <strong>Shop More.</strong>
-            <strong>Save More.</strong>
+            <small>
+              {heroSlides[activeHero].offerLabel}
+            </small>
+
+            <strong>
+              {heroSlides[activeHero].offerTop}
+            </strong>
+
+            <strong>
+              {heroSlides[activeHero].offerBottom}
+            </strong>
           </div>
 
+        </div>
+        <button
+          type="button"
+          className="market-hero-arrow market-hero-arrow-left"
+          onClick={previousHero}
+          aria-label="Show previous banner"
+        >
+          &#10094;
+        </button>
+
+        <button
+          type="button"
+          className="market-hero-arrow market-hero-arrow-right"
+          onClick={nextHero}
+          aria-label="Show next banner"
+        >
+          &#10095;
+        </button>
+
+        <div
+          className="market-hero-dots"
+          aria-label="Choose banner"
+        >
+          {heroSlides.map((slide, index) => (
+            <button
+              type="button"
+              key={slide.tag}
+              className={`market-hero-dot ${
+                activeHero === index ? 'active' : ''
+              }`}
+              onClick={() => setActiveHero(index)}
+              aria-label={`Show banner ${index + 1}`}
+              aria-current={
+                activeHero === index ? 'true' : undefined
+              }
+            />
+          ))}
         </div>
 
       </section>
@@ -187,7 +328,10 @@ function Home() {
               &#10095;
             </button>
 
-            <Link to="/products" className="market-view-all">
+            <Link
+              to="/products"
+              className="market-view-all"
+            >
               View All Products →
             </Link>
 
@@ -217,7 +361,9 @@ function Home() {
             {categories.map((category) => (
 
               <Link
-                to={`/products?category=${encodeURIComponent(category.name)}`}
+                to={`/products?category=${encodeURIComponent(
+                  category.name
+                )}`}
                 className="market-category-card"
                 key={category._id}
               >
@@ -260,31 +406,12 @@ function Home() {
             <p>Explore products from our collection.</p>
           </div>
 
-          <div className="market-category-controls">
-
-            <button
-              type="button"
-              className="market-category-arrow"
-              onClick={() => scrollProducts(-1)}
-              aria-label="Scroll products left"
-            >
-              &#10094;
-            </button>
-
-            <button
-              type="button"
-              className="market-category-arrow"
-              onClick={() => scrollProducts(1)}
-              aria-label="Scroll products right"
-            >
-              &#10095;
-            </button>
-
-            <Link to="/products" className="market-view-all">
-              Explore All Products →
-            </Link>
-
-          </div>
+          <Link
+            to="/products"
+            className="market-view-all"
+          >
+            Explore All Products →
+          </Link>
 
         </div>
 
@@ -302,72 +429,86 @@ function Home() {
 
         ) : (
 
-          <div
-            className="market-product-grid"
-            ref={productScrollRef}
-          >
+          <div className="market-product-slider">
 
-            {products.slice(0, 8).map((product) => (
+            <button
+              type="button"
+              className="market-product-slide-arrow market-product-slide-left"
+              onClick={() => scrollProducts(-1)}
+              aria-label="Scroll products left"
+            >
+              &#10094;
+            </button>
 
-              <div
-                className="market-product-card"
-                key={product._id}
-              >
+            <div
+              className="market-product-grid"
+              ref={productScrollRef}
+            >
 
-                <div className="market-product-image">
+              {products.slice(0, 8).map((product) => (
 
-                  {product.stock > 0 ? (
+                <Link
+                  to={`/products/${product._id}`}
+                  className="market-product-card"
+                  key={product._id}
+                >
 
-                    <span className="market-product-badge">
-                      AVAILABLE
-                    </span>
+                  <div className="market-product-image">
 
-                  ) : (
+                    {product.stock > 0 ? (
 
-                    <span className="market-product-badge">
-                      OUT OF STOCK
-                    </span>
+                      <span className="market-product-badge">
+                        AVAILABLE
+                      </span>
 
-                  )}
+                    ) : (
 
-                  <img
-                    src={
-                      product.image ||
-                      'https://placehold.co/600x400?text=No+Image'
-                    }
-                    alt={product.name}
-                  />
+                      <span className="market-product-badge">
+                        OUT OF STOCK
+                      </span>
 
-                </div>
+                    )}
 
-                <div className="market-product-info">
-
-                  <span className="market-product-category">
-                    {product.category?.name || 'General'}
-                  </span>
-
-                  <h3>{product.name}</h3>
-
-                  <div className="market-product-price">
-
-                    <strong>
-                      ₹{Number(product.price).toLocaleString('en-IN')}
-                    </strong>
+                    <img
+                      src={
+                        product.image ||
+                        'https://placehold.co/600x400?text=No+Image'
+                      }
+                      alt={product.name}
+                    />
 
                   </div>
 
-                  <Link
-                    to={`/products/${product._id}`}
-                    className="market-product-button"
-                  >
-                    View Product
-                  </Link>
+                  <div className="market-product-info">
 
-                </div>
+                    <span className="market-product-category">
+                      {product.category?.name || 'General'}
+                    </span>
 
-              </div>
+                    <h3>{product.name}</h3>
 
-            ))}
+                    <div className="market-product-price">
+                      <strong>
+                        ₹{Number(product.price).toLocaleString('en-IN')}
+                      </strong>
+                    </div>
+
+                  </div>
+
+                </Link>
+
+              ))}
+
+            </div>
+
+            <button
+              type="button"
+              className="market-product-slide-arrow market-product-slide-right"
+              onClick={() => scrollProducts(1)}
+              aria-label="Scroll products right"
+            >
+              &#10095;
+            </button>
 
           </div>
 
@@ -392,7 +533,10 @@ function Home() {
             Find something new and make every purchase worthwhile.
           </p>
 
-          <Link to="/products" className="market-deals-button">
+          <Link
+            to="/products"
+            className="market-deals-button"
+          >
             Explore All Deals <span>→</span>
           </Link>
 
@@ -468,7 +612,6 @@ function Home() {
         </div>
 
       </section>
-
       <section className="market-final-cta">
 
         <div className="market-final-cta-content">
@@ -485,7 +628,10 @@ function Home() {
             everyday shopping more exciting.
           </p>
 
-          <Link to="/products" className="market-final-cta-button">
+          <Link
+            to="/products"
+            className="market-final-cta-button"
+          >
             Start Shopping <span>→</span>
           </Link>
 

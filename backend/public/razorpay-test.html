@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RapidShop - Razorpay Test Payment</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="/razorpay-test.js" defer></script>
+</head>
+
+<body>
+
+    <h2>RapidShop Razorpay Test Payment</h2>
+
+    <form id="paymentForm" autocomplete="on">
+        <label for="token">Customer JWT Token:</label><br>
+        <input
+            type="password"
+            id="token"
+            name="customerToken"
+            placeholder="Paste customer JWT"
+            autocomplete="off"
+            required
+        >
+
+        <br><br>
+        <label for="fullName">Full Name:</label><br>
+        <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            value="Test Customer"
+            autocomplete="name"
+            required
+        >
+
+        <br><br>
+        <label for="phone">Phone:</label><br>
+        <input
+            type="tel"
+            id="phone"
+            name="phone"
+            value="9876543210"
+            autocomplete="tel"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+        >
+
+        <br><br>
+        <label for="addressLine">Address:</label><br>
+        <input
+            type="text"
+            id="addressLine"
+            name="addressLine"
+            value="Test Street"
+            autocomplete="street-address"
+            required
+        >
+
+        <br><br>
+        <label for="city">City:</label><br>
+        <input
+            type="text"
+            id="city"
+            name="city"
+            value="Tirunelveli"
+            autocomplete="address-level2"
+            required
+        >
+
+        <br><br>
+        <label for="state">State:</label><br>
+        <input
+            type="text"
+            id="state"
+            name="state"
+            value="Tamil Nadu"
+            autocomplete="address-level1"
+            required
+        >
+
+        <br><br>
+        <label for="postalCode">Postal Code:</label><br>
+        <input
+            type="text"
+            id="postalCode"
+            name="postalCode"
+            value="627001"
+            autocomplete="postal-code"
+            inputmode="numeric"
+            required
+        >
+
+        <br><br>
+        <label for="country">Country:</label><br>
+        <input
+            type="text"
+            id="country"
+            name="country"
+            value="India"
+            autocomplete="country-name"
+            required
+        >
+
+        <br><br>
+        <label for="couponCode">Coupon Code:</label><br>
+        <input
+            type="text"
+            id="couponCode"
+            name="couponCode"
+            placeholder="Enter coupon code (e.g. SAVE10)"
+            autocomplete="off"
+        >
+
+        <br><br>
+        <button type="button" id="payButton">
+            Create Order & Pay
+        </button>
+
+    </form>
+
+    <hr>
+    <h2>Retry Failed Payment</h2>
+
+    <p>
+        Enter the MongoDB Order ID of your previously failed order.
+    </p>
+
+    <label for="retryOrderId">MongoDB Order ID:</label><br>
+
+    <input
+        type="text"
+        id="retryOrderId"
+        placeholder="Enter failed order ID"
+        autocomplete="off"
+    >
+
+    <br><br>
+
+    <button type="button" id="retryButton">
+        Retry Payment
+    </button>
+
+    <hr>
+    <h3 id="result" role="status" aria-live="polite"></h3>
+    <pre id="details"></pre>
+
+</body>
+</html>

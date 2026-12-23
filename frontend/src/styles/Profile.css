@@ -1,4 +1,3 @@
-
 .profile-page {
   min-height: 100vh;
   padding: 55px 6%;
@@ -468,3 +467,251 @@
     grid-template-columns: 1fr;
   }
 }
+
+.profile-address-form {
+  background: #F8EDEF;
+  border: 1px solid #EBD6DC;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.profile-address-form h3 {
+  color: #650D25;
+  font-size: 18px;
+  margin: 0 0 22px;
+}
+
+.profile-address-full {
+  grid-column: 1 / -1;
+}
+
+.profile-address-default-option {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+}
+
+.profile-address-default-option label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #654B55;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-address-default-option input {
+  width: 17px;
+  height: 17px;
+  accent-color: #650D25;
+  cursor: pointer;
+}
+
+.profile-address-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.profile-address-card {
+  min-width: 0;
+  background: white;
+  border: 1px solid #EBD6DC;
+  border-radius: 14px;
+  padding: 20px;
+  transition: .25s;
+}
+
+.profile-address-card:hover {
+  border-color: #A74763;
+  box-shadow: 0 7px 20px rgba(101, 13, 37, .07);
+  transform: translateY(-2px);
+}
+
+.profile-address-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.profile-address-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.profile-address-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #F2E2E6;
+  font-size: 19px;
+}
+
+.profile-address-title h3 {
+  color: #351A25;
+  font-size: 15px;
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.profile-address-title p {
+  color: #826C74;
+  font-size: 12px;
+  margin: 0;
+}
+
+.profile-default-badge {
+  flex-shrink: 0;
+  background: #E4F3E9;
+  color: #267A4A;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.profile-address-text {
+  color: #654B55;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-address-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  padding-top: 14px;
+  border-top: 1px solid #F0E0E4;
+}
+
+.profile-address-link,
+.profile-address-delete {
+  border: none;
+  background: none;
+  padding: 3px 0;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.profile-address-link {
+  color: #650D25;
+}
+
+.profile-address-link:hover {
+  color: #A74763;
+  text-decoration: underline;
+}
+
+.profile-address-delete {
+  color: #C0394B;
+}
+
+.profile-address-delete:hover {
+  color: #8F1728;
+  text-decoration: underline;
+}
+
+.profile-address-delete:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.profile-address-empty {
+  text-align: center;
+  background: #F8EDEF;
+  border: 1px dashed #D9B8C2;
+  border-radius: 14px;
+  padding: 35px 20px;
+}
+
+.profile-address-empty > div {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.profile-address-empty h3 {
+  color: #650D25;
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.profile-address-empty p {
+  max-width: 430px;
+  margin: 0 auto 20px;
+  color: #826C74;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.profile-address-message {
+  color: #826C74;
+  font-size: 13px;
+  padding: 15px 0;
+}
+
+.profile-error {
+  color: #B42336;
+  background: #FCE8EA;
+  border: 1px solid #F2C7CE;
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.profile-success {
+  color: #267A4A;
+  background: #E4F3E9;
+  border: 1px solid #C5E7D0;
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 900px) {
+  .profile-address-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-address-form {
+    padding: 18px;
+  }
+
+  .profile-address-full,
+  .profile-address-default-option {
+    grid-column: 1;
+  }
+
+  .profile-address-card {
+    padding: 16px;
+  }
+
+  .profile-address-card-top {
+    flex-direction: column;
+  }
+
+  .profile-address-actions {
+    gap: 13px;
+  }
+
+  .profile-address-empty {
+    padding: 28px 15px;
+  }
+}
+

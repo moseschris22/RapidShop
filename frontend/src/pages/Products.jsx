@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../services/api';
 import '../styles/Products.css';
-const API_URL = 'http://localhost:3000/api/products';
-const CATEGORY_API_URL = 'http://localhost:3000/api/categories';
+const API_URL = `${API_BASE_URL}/products`;
+const CATEGORY_API_URL = `${API_BASE_URL}/categories`;
 const quickPrices = [
   { label: 'Under ₹1,000', min: 0, max: 999 },
   { label: '₹1,000 – ₹2,000', min: 1000, max: 2000 },
@@ -11,6 +12,7 @@ const quickPrices = [
 ];
 function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -52,6 +54,7 @@ function Products() {
         const categoryList = Array.isArray(data)
           ? data
           : data.categories || [];
+
         if (!Array.isArray(categoryList)) {
           throw new Error('Invalid category data received from server');
         }
@@ -69,21 +72,25 @@ function Products() {
         }
       }
     };
+
     fetchCategories();
 
     return () => controller.abort();
   }, [categoryRetryCount]);
   useEffect(() => {
     const controller = new AbortController();
+
     const fetchProducts = async () => {
       try {
         setLoading(true);
         setError('');
+
         const response = await fetch(API_URL, {
           method: 'GET',
           signal: controller.signal,
         });
         const data = await response.json();
+
         if (!response.ok) {
           throw new Error(
             data.message || 'Failed to retrieve products'
@@ -92,6 +99,7 @@ function Products() {
         if (!Array.isArray(data.products)) {
           throw new Error('Invalid product data received from server');
         }
+
         setProducts(data.products);
       } catch (err) {
         if (err.name !== 'AbortError') {
@@ -104,42 +112,51 @@ function Products() {
         }
       }
     };
+
     fetchProducts();
     return () => controller.abort();
   }, [retryCount]);
   const filteredProducts = useMemo(() => {
     let result = [...products];
+
     if (category !== 'All Products') {
       result = result.filter(
         product => product.category?.name === category
       );
     }
+
     if (search.trim()) {
       const searchValue = search.trim().toLowerCase();
+
       result = result.filter(product =>
         product.name?.toLowerCase().includes(searchValue) ||
         product.description?.toLowerCase().includes(searchValue)
       );
     }
+
     const selectedQuickPrice = quickPrices.find(
       item => item.label === quickPrice
     );
+
     if (selectedQuickPrice) {
       result = result.filter(product =>
         product.price >= selectedQuickPrice.min &&
         product.price <= selectedQuickPrice.max
       );
     }
+
     if (minPrice !== '') {
       result = result.filter(
         product => product.price >= Number(minPrice)
       );
     }
+
     if (maxPrice !== '') {
       result = result.filter(
         product => product.price <= Number(maxPrice)
       );
     }
+
     if (sort === 'low') {
       result.sort((a, b) => a.price - b.price);
     } else if (sort === 'high') {
@@ -149,6 +166,7 @@ function Products() {
         (a, b) => (b.rating || 0) - (a.rating || 0)
       );
     }
+
     return result;
   }, [
     products,
@@ -166,9 +184,28 @@ function Products() {
     setMinPrice('');
     setMaxPrice('');
     setQuickPrice('');
-
     setSearchParams({});
   };
+
+  const handleProductCardClick = (event, productId) => {
+    if (event.target.closest('a, button, input')) {
+      return;
+    }
+
+    navigate(`/products/${productId}`);
+  };
+
+  const handleProductCardKeyDown = (event, productId) => {
+    if (event.target !== event.currentTarget) {
+      return;
+    }
+
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      navigate(`/products/${productId}`);
+    }
+  };
+
   if (loading) {
     return (
       <div className="catalog-page">
@@ -179,6 +216,7 @@ function Products() {
       </div>
     );
   }
+
   if (error) {
     return (
       <div className="catalog-page">
@@ -412,6 +450,16 @@ function Products() {
                   <article
                     className="catalog-product-card"
                     key={product._id}
+                    role="link"
+                    tabIndex={0}
+                    style={{ cursor: 'pointer' }}
+                    onClick={event =>
+                      handleProductCardClick(event, product._id)
+                    }
+                    onKeyDown={event =>
+                      handleProductCardKeyDown(event, product._id)
+                    }
+                    aria-label={`View ${product.name} details`}
                   >
 
                     <Link
@@ -468,13 +516,6 @@ function Products() {
                         )}
 
                       </div>
-
-                      <Link
-                        to={`/products/${product._id}`}
-                        className="catalog-view-button"
-                      >
-                        View Product
-                      </Link>
 
                     </div>
 

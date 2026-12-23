@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../services/api';
 import '../styles/Login.css';
-const API_URL = 'http://localhost:3000/api/auth/login';
+const API_URL = `${API_BASE_URL}/auth/login`;
 function Login() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
@@ -34,7 +35,7 @@ function Login() {
       setErrorMessage('Please enter your password.');
       return;
     }
-   try {
+    try {
       setLoading(true);
       const response = await fetch(API_URL, {
         method: 'POST',
@@ -127,7 +128,6 @@ function Login() {
 
             <form onSubmit={handleSubmit} className="login-form">
 
-              {/* EMAIL */}
               <div className="login-field">
                 <label>Email Address</label>
 

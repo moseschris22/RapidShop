@@ -8,8 +8,14 @@ function AdminLayout() {
           <h2>RapidShop</h2>
           <span>ADMIN PANEL</span>
         </div>
+        <div className="admin-sidebar-footer">
+          <NavLink to="/" className="admin-back-link">
+            ← Back to Store
+          </NavLink>
+        </div>
+
         <nav className="admin-sidebar-nav">
-          
+
           <NavLink
             to="/admin"
             end
@@ -20,7 +26,7 @@ function AdminLayout() {
             <span>▦</span>
             Dashboard
           </NavLink>
-          
+
           <NavLink
             to="/admin/products"
             className={({ isActive }) =>
@@ -30,7 +36,7 @@ function AdminLayout() {
             <span>📦</span>
             Products
           </NavLink>
-          
+
           <NavLink
             to="/admin/categories"
             className={({ isActive }) =>
@@ -40,7 +46,7 @@ function AdminLayout() {
             <span>▤</span>
             Categories
           </NavLink>
-          
+
           <NavLink
             to="/admin/orders"
             className={({ isActive }) =>
@@ -52,12 +58,6 @@ function AdminLayout() {
           </NavLink>
 
         </nav>
-
-        <div className="admin-sidebar-footer">
-          <NavLink to="/" className="admin-back-link">
-            ← Back to Store
-          </NavLink>
-        </div>
 
       </aside>
 
